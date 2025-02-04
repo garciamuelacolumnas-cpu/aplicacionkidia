@@ -31,24 +31,24 @@ class AppTheme {
           fontSize: 32,
           fontWeight: FontWeight.bold,
           color: Colors.black,
-        ), // Título principal
+        ),
         headlineMedium: const TextStyle(
             fontSize: 30, fontWeight: FontWeight.bold, color: Colors.black),
         headlineSmall: const TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.bold,
           color: Colors.black,
-        ), // Título más pequeño (por ejemplo, AppBar)
+        ),
         titleMedium: const TextStyle(
           fontSize: 22,
           fontWeight: FontWeight.bold,
           color: Colors.grey,
-        ), // Subtítulo
+        ),
         titleSmall: const TextStyle(
           fontSize: 16,
-          fontWeight: FontWeight.w400,
-          color: Colors.grey,
-        ), // Subtítulo más pequeño
+          fontWeight: FontWeight.bold,
+          color: Palette.primaryColor,
+        ),
       ),
     );
   }

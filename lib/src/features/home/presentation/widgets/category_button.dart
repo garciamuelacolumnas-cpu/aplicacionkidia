@@ -9,42 +9,107 @@ class CategoryButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   const CategoryButton({
-    super.key,
+    Key? key,
     required this.imagePath,
     required this.text,
     required this.onPressed,
-  });
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(200, 60),
-        backgroundColor: Palette.secondaryColor,
-        side: const BorderSide(color: Palette.primaryColor, width: 2),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20), // Bordes redondeados
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      ),
-      onPressed: onPressed,
-      child: Row(
-        mainAxisSize: MainAxisSize.min, // Ajusta el tamaño al contenido
-        children: [
-          Image.asset(
-            imagePath,
-            width: 50,
-            height: 50,
+    return Stack(
+      children: [
+        // El botón base (OutButton) ocupa el "fondo"
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(220, 60),
+            backgroundColor: Palette.secondaryColor,
+            side: const BorderSide(color: Palette.primaryColor, width: 2),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           ),
-          const SizedBox(width: 10),
-          Text(
-            text,
-            style: Theme.of(context)
-                .textTheme
-                .headlineSmall
-                ?.copyWith(color: Colors.black),
+          onPressed: onPressed,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                imagePath,
+                width: 50,
+                height: 50,
+              ),
+              const SizedBox(width: 10),
+              Text(
+                text,
+                style: Theme.of(context)
+                    .textTheme
+                    .headlineSmall
+                    ?.copyWith(color: Colors.black),
+              ),
+            ],
+          ),
+        ),
+        if (text == "Lenguaje" || text == "Autonomía")
+          Positioned(
+            top: 0,
+            right: 0,
+            child: _AICircularBadge(
+              gradient: [
+                Color(0xFF00A67E),
+                Color(0xFF00C58C),
+              ],
+            ),
+          ),
+        if (text == 'Educacional')
+          Positioned(
+            top: 0,
+            right: 0,
+            child: _AICircularBadge(
+              gradient: [
+                Color(0xFF4285F4),
+                Color(0xFF3367D6),
+              ],
+            ),
+          )
+      ],
+    );
+  }
+}
+
+class _AICircularBadge extends StatelessWidget {
+  final List<Color> gradient;
+
+  const _AICircularBadge({Key? key, required this.gradient}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 30,
+      height: 30,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: gradient,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: const [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 6,
+            offset: Offset(0, 3),
           ),
         ],
+      ),
+      alignment: Alignment.center,
+      child: const Text(
+        'IA',
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 12,
+        ),
       ),
     );
   }
