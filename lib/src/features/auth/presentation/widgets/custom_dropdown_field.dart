@@ -23,7 +23,6 @@ class CustomDropdownField extends StatelessWidget {
       labelText: labelText,
       hintText: hintText,
       controller: controller,
-      obscureText: false,
       readOnly: true,
       onTap: () async {
         final String? selectedOption = await showDialog<String>(

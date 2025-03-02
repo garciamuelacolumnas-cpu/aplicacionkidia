@@ -4,24 +4,25 @@ import 'package:kidia/src/features/activities/presentation/pages/autonomy_page.d
 import 'package:kidia/src/features/activities/presentation/pages/educational_activities.dart';
 import 'package:kidia/src/features/activities/presentation/pages/languaje_page.dart';
 import 'package:kidia/src/features/auth/data/supabase_service.dart';
-import 'package:kidia/src/features/auth/presentation/pages/login_page.dart';
 import 'package:kidia/src/features/home/presentation/widgets/category_button.dart';
+import 'package:kidia/src/features/home/presentation/widgets/profile_popup.dart';
 import 'package:kidia/src/features/home/presentation/widgets/side_menu.dart';
 import 'package:kidia/src/core/constants/palette.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class PatientHomePage extends StatefulWidget {
+  const PatientHomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<PatientHomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends State<PatientHomePage> {
   final SupabaseService supabaseService = SupabaseService();
 
   bool _isLoading = false;
   String? avatarUrl;
+  String? avatarUid;
   String? avatarEmail;
   String? avatarName;
   String? avatarLastName;
@@ -47,6 +48,7 @@ class _HomePageState extends State<HomePage> {
           avatarEmail = response['email'];
           avatarName = response['username'];
           avatarLastName = response['userlastname'];
+          avatarUid = userId;
           opportunityAreas =
               List<String>.from(response['opportunity_areas'] ?? []);
         });
@@ -125,72 +127,18 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _showProfilePopup() {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundImage:
-                      avatarUrl != null ? NetworkImage(avatarUrl!) : null,
-                  child: avatarUrl == null
-                      ? const Icon(Icons.person, size: 50)
-                      : null,
-                ),
-                const SizedBox(height: 10),
-                if (avatarEmail != null)
-                  Text(
-                    avatarEmail!,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey,
-                    ),
-                  ),
-                const SizedBox(height: 10),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Divider(height: 2, color: Colors.grey),
-                ),
-                const SizedBox(height: 10),
-                if (avatarName != null)
-                  Text(
-                    "$avatarName $avatarLastName",
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                const SizedBox(height: 20),
-                ElevatedButton.icon(
-                  onPressed: _confirmSignOut,
-                  icon: const Icon(Icons.logout, color: Palette.secondaryColor),
-                  label: const Text('Cerrar Sesión',
-                      style: TextStyle(color: Palette.secondaryColor)),
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: const Size(double.infinity, 20),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 15),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    backgroundColor: Palette.primaryColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+    if (avatarUid != null) {
+      showDialog(
+        context: context,
+        builder: (context) => ProfilePopup(
+          avatarUrl: avatarUrl ?? "",
+          email: avatarEmail ?? "",
+          name: avatarName ?? "",
+          lastName: avatarLastName ?? "",
+          uid: avatarUid!,
+        ),
+      );
+    }
   }
 
   @override
@@ -257,35 +205,5 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
     );
-  }
-
-  Future<void> _confirmSignOut() async {
-    final shouldSignOut = await showDialog<bool>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: const Text('Confirmar cierre de sesión'),
-          content: const Text('¿Estás seguro de que deseas cerrar sesión?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancelar'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Cerrar Sesión'),
-            ),
-          ],
-        );
-      },
-    );
-
-    if (shouldSignOut == true) {
-      await Supabase.instance.client.auth.signOut();
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => const LoginPage()),
-        (route) => false,
-      );
-    }
   }
 }

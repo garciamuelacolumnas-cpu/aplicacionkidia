@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/core/constants/palette.dart';
@@ -40,12 +38,13 @@ class _RegisterFormState extends State<RegisterForm> {
   final nivelAutismoController = TextEditingController();
 
   File? _profileImage;
-  String? avatarUrl;
+  String avatarUrl =
+      "https://wkzucoessridiczxnpdx.supabase.co/storage/v1/object/public/profile_photos//user_default.png";
 
   final List<String> areas = [
-    'Autonomia',
+    'Autonomía',
     'Cognitiva',
-    'Académica',
+    'Educacional',
     'Comprensión',
     'Comunicación',
     'Conducta',
@@ -332,7 +331,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
       if (mounted) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const HomePage()),
+          MaterialPageRoute(builder: (context) => const PatientHomePage()),
         );
       }
     } catch (e) {
@@ -394,25 +393,21 @@ class _RegisterFormState extends State<RegisterForm> {
                     labelText: 'Nombre(s) del tutor',
                     hintText: '(Luis Jeronimo)',
                     controller: nombreTutorController,
-                    obscureText: false,
                   ),
                   CustomTextField(
                     labelText: 'Apellidos del tutor',
                     hintText: '(Loera Moreno)',
                     controller: apellidosTutorController,
-                    obscureText: false,
                   ),
                   CustomTextField(
                     labelText: 'Nombre(s) del paciente',
                     hintText: '(Victor Eduardo)',
                     controller: nombrePacienteController,
-                    obscureText: false,
                   ),
                   CustomTextField(
                     labelText: 'Apellidos del paciente',
                     hintText: '(Acosta Villalon)',
                     controller: apellidoPacienteController,
-                    obscureText: false,
                   ),
                   const SizedBox(height: 10),
                   ElevatedButton(
@@ -473,7 +468,6 @@ class _RegisterFormState extends State<RegisterForm> {
                     hintText: '(jeronimo1@gmail.com)',
                     controller: nombreUsuarioController,
                     keyboardType: TextInputType.emailAddress,
-                    obscureText: false,
                   ),
                   PasswordField(
                     labelText: 'Contraseña',
@@ -854,21 +848,6 @@ class _RegisterFormState extends State<RegisterForm> {
         ),
       ),
     );
-  }
-
-  List<Widget> _buildSelectedAreasDetails() {
-    List<Widget> widgets = [];
-    selectedAreas.forEach((area, isSelected) {
-      if (isSelected) {
-        widgets.add(
-          AreaDetailField(
-            areaName: area,
-            controller: areaDetailControllers[area]!,
-          ),
-        );
-      }
-    });
-    return widgets;
   }
 
   List<List<String>> _getSelectedAreasChunks() {

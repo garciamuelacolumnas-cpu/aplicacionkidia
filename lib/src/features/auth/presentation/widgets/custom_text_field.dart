@@ -9,7 +9,6 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? onTap;
   final int maxLines;
   final TextInputType keyboardType;
-  final bool obscureText;
 
   const CustomTextField({
     super.key,
@@ -20,7 +19,6 @@ class CustomTextField extends StatelessWidget {
     this.onTap,
     this.maxLines = 1,
     this.keyboardType = TextInputType.text,
-    required this.obscureText,
   });
 
   @override
@@ -61,7 +59,6 @@ class CustomTextField extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           ),
-          obscureText: obscureText,
         ),
         const SizedBox(height: 15),
       ],

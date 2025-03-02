@@ -18,7 +18,6 @@ class AreaDetailField extends StatelessWidget {
       hintText: 'Escribe aquí',
       controller: controller,
       maxLines: 2,
-      obscureText: false,
     );
   }
 }

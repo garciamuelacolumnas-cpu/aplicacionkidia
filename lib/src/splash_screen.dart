@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
       if (isRegistered) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const HomePage()),
+          MaterialPageRoute(builder: (_) => const PatientHomePage()),
         );
       } else {
         Navigator.of(context).pushReplacement(

@@ -101,7 +101,11 @@ class _LenguajePageState extends State<LenguajePage> {
           _checkFinalSpeech();
         }
       },
-      onError: (error) => debugPrint("STT Error: $error"),
+      onError: (error) {
+        _speech.stop();
+        _checkFinalSpeech();
+        debugPrint("STT Error: $error");
+      },
     );
     if (available) {
       setState(() {
@@ -145,7 +149,8 @@ class _LenguajePageState extends State<LenguajePage> {
     final original = _frases[_currentIndex].toLowerCase().trim();
     final recognized = _recognizedWords.toLowerCase().trim();
     final similarity = _calcSimilarity(original, recognized);
-    if (similarity > 0.8) {
+    print(similarity);
+    if (similarity > 0.6) {
       _alreadySuccess = true;
       _showSuccessDialog();
     }
@@ -156,7 +161,8 @@ class _LenguajePageState extends State<LenguajePage> {
     final original = _frases[_currentIndex].toLowerCase().trim();
     final recognized = _recognizedWords.toLowerCase().trim();
     final similarity = _calcSimilarity(original, recognized);
-    if (similarity > 0.8) {
+    print(similarity);
+    if (similarity > 0.6) {
       _alreadySuccess = true;
       _showSuccessDialog();
     } else {
@@ -233,8 +239,8 @@ class _LenguajePageState extends State<LenguajePage> {
   /// Calcula el puntaje en base al número de intentos.
   /// 1 intento → 100, 2 intentos → 66, 3 intentos → 33.
   double _calculateScore() {
-    if (_attempts == 1) return 100.0;
-    if (_attempts == 2) return 66.0;
+    if (_attempts == 0) return 100.0;
+    if (_attempts == 1) return 66.0;
     return 33.0;
   }
 
@@ -243,19 +249,20 @@ class _LenguajePageState extends State<LenguajePage> {
   ///   [ "Educacional", porcentaje_acierto, timestamp ]
   /// Al finalizar una actividad, se guarda el registro y se reinician las variables.
   void _goToNext() async {
+    print(_attempts);
     double score = _calculateScore();
 
     if (_currentIndex < _frases.length - 1) {
-      _pageController.animateToPage(
-        _currentIndex,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      ); // Guardamos el registro en _activities.
       _activities.add([
         "Lenguaje", // Nombre del área
         score, // Puntuación final (en escala 0-100)
         DateTime.now().millisecondsSinceEpoch,
       ]);
+      _pageController.animateToPage(
+        _currentIndex + 1,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      ); // Guardamos el registro en _activities.
       setState(() {
         _attempts = 0;
         _currentIndex++;
@@ -263,6 +270,7 @@ class _LenguajePageState extends State<LenguajePage> {
         _soundLevel = 0.0;
         _maxSimilarity = 0.0;
       });
+      print(_activities);
     } else {
       // Se completaron todas las actividades; guardamos en Supabase y navegamos a HomePage.
       await _saveActivitiesToSupabase();
@@ -277,7 +285,8 @@ class _LenguajePageState extends State<LenguajePage> {
                 Navigator.of(ctx).pop(); // Cierra el diálogo.
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => const HomePage()),
+                  MaterialPageRoute(
+                      builder: (context) => const PatientHomePage()),
                 );
               },
               child: const Text("OK"),
@@ -328,15 +337,14 @@ class _LenguajePageState extends State<LenguajePage> {
     // Actualizamos la columna 'activities'. Se envía como JSON string.
     final response = await supabase
         .from('profiles')
-        .update({'activities': jsonEncode(updatedActivities)}).eq('id', userId);
+        .update({'activities': jsonEncode(updatedActivities)})
+        .eq('id', userId)
+        .select();
 
-    Map<String, dynamic>? resMap = response as Map<String, dynamic>?;
-
-    if (resMap == null || resMap.containsKey('error')) {
-      final errorMessage = resMap?['error'] ?? 'Respuesta nula';
-      print("Error al guardar actividades: $errorMessage");
+    if (response.isEmpty) {
+      print("Error al guardar actividades: No se actualizó ninguna fila.");
     } else {
-      print("Actividades guardadas correctamente en Supabase.");
+      print("✅ Actividades guardadas correctamente en Supabase.");
     }
   }
 

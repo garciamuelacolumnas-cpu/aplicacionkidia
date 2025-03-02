@@ -283,7 +283,8 @@ class _LetterDrawingPageState extends State<LetterDrawingPage> {
                 // Navega a la página principal.
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => const HomePage()),
+                  MaterialPageRoute(
+                      builder: (context) => const PatientHomePage()),
                 );
               },
               child: const Text("OK", style: TextStyle(fontSize: 16)),

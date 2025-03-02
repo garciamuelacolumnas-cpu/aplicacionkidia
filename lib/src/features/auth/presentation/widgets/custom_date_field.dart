@@ -23,7 +23,6 @@ class CustomDateField extends StatelessWidget {
       controller: controller,
       readOnly: true,
       onTap: onTap,
-      obscureText: false,
     );
   }
 }

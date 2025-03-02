@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kidia/src/features/home/presentation/pages/specialist_home.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/palette.dart';
 import '../providers/auth_provider.dart';
@@ -14,7 +15,6 @@ class LoginForm extends StatefulWidget {
 class _LoginFormState extends State<LoginForm> {
   final correoPacienteController = TextEditingController();
   final confirmaCorreoPacienteController = TextEditingController();
-  final contrasenaPacienteController = TextEditingController();
 
   @override
   void dispose() {
@@ -25,7 +25,7 @@ class _LoginFormState extends State<LoginForm> {
 
   Future<void> _signIn() async {
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
-/*
+
     if (correoPacienteController.text.trim() !=
         confirmaCorreoPacienteController.text.trim()) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -33,11 +33,9 @@ class _LoginFormState extends State<LoginForm> {
       );
       return;
     }
-*/
+
     try {
-      await authProvider.signInwithPassword(
-          correoPacienteController.text.trim(),
-          contrasenaPacienteController.text.trim());
+      await authProvider.signIn(correoPacienteController.text.trim());
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('¡Revisa tu correo para iniciar sesión!')),
       );
@@ -68,13 +66,11 @@ class _LoginFormState extends State<LoginForm> {
             labelText: 'Correo electrónico del paciente',
             hintText: 'usuario@ejemplo.com',
             controller: correoPacienteController,
-            obscureText: false,
           ),
           CustomTextField(
-            labelText: 'Contraseña',
-            hintText: '***************',
-            controller: contrasenaPacienteController,
-            obscureText: true,
+            labelText: 'Confirmar correo electrónico',
+            hintText: 'usuario@ejemplo.com',
+            controller: confirmaCorreoPacienteController,
           ),
           const SizedBox(height: 20),
           ElevatedButton(
@@ -99,14 +95,22 @@ class _LoginFormState extends State<LoginForm> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Spacer(),
-              Text(
-                '¿No tienes cuenta?',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall
-                    ?.copyWith(color: Colors.black),
+              GestureDetector(
+                onTap: () {
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const SpecialistHomePage()),
+                  );
+                },
+                child: Text(
+                  '¿Eres Especialista?',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                      color: Colors.black,
+                      decoration: TextDecoration.underline),
+                ),
               ),
+              /*
               const Spacer(),
               GestureDetector(
                 onTap: () {
@@ -121,6 +125,7 @@ class _LoginFormState extends State<LoginForm> {
                 ),
               ),
               const Spacer()
+              */
             ],
           ),
         ],
