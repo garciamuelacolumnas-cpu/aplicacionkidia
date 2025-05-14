@@ -19,7 +19,6 @@ class CategoryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // El botón base (OutButton) ocupa el "fondo"
         OutlinedButton(
           style: OutlinedButton.styleFrom(
             minimumSize: const Size(220, 60),
@@ -50,7 +49,10 @@ class CategoryButton extends StatelessWidget {
             ],
           ),
         ),
-        if (text == "Lenguaje" || text == "Autonomía")
+        if (text == "Lenguaje" ||
+            text == "Autonomía" ||
+            text == "Emociones" ||
+            text == "Comunicación")
           Positioned(
             top: 0,
             right: 0,
@@ -58,6 +60,18 @@ class CategoryButton extends StatelessWidget {
               gradient: [
                 Color(0xFF00A67E),
                 Color(0xFF00C58C),
+              ],
+            ),
+          ),
+        if (text == "Emociones" || text == "Comprensión")
+          Positioned(
+            top: 0,
+            right: 0,
+            child: _AICircularBadge(
+              gradient: const [
+                Color(0xFF5B45F2), // púrpura oscuro
+                Color(0xFF8E6EF2), // violeta intermedio
+                Color(0xFFB287FC), // lila claro
               ],
             ),
           ),

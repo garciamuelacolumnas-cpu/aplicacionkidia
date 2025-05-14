@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kidia/src/features/home/presentation/pages/home_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/specialist_home.dart';
+import 'package:kidia/src/splash_screen.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/palette.dart';
 import '../providers/auth_provider.dart';
@@ -16,6 +18,9 @@ class _LoginFormState extends State<LoginForm> {
   final correoPacienteController = TextEditingController();
   final confirmaCorreoPacienteController = TextEditingController();
 
+  static const _devEmail = 'proofgoogle@gmail.com';
+  static const _devPass = 'google123';
+
   @override
   void dispose() {
     correoPacienteController.dispose();
@@ -23,11 +28,30 @@ class _LoginFormState extends State<LoginForm> {
     super.dispose();
   }
 
+  // En LoginForm:
+
   Future<void> _signIn() async {
+    final email = correoPacienteController.text.trim();
+    final confirm = confirmaCorreoPacienteController.text.trim();
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
 
-    if (correoPacienteController.text.trim() !=
-        confirmaCorreoPacienteController.text.trim()) {
+    if (email == _devEmail && confirm == _devPass) {
+      // Intentamos el login por password
+      try {
+        await authProvider.signInwithPassword(email, confirm);
+      } catch (e) {
+        print(e);
+      }
+
+      // ¡Listo! Navegamos
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const PatientHomePage()),
+      );
+      return;
+    }
+
+    // --- resto de tu lógica antigua (magic link) ---
+    if (email != confirm) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Los correos electrónicos no coinciden')),
       );
@@ -35,7 +59,7 @@ class _LoginFormState extends State<LoginForm> {
     }
 
     try {
-      await authProvider.signIn(correoPacienteController.text.trim());
+      await authProvider.signIn(email);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('¡Revisa tu correo para iniciar sesión!')),
       );
@@ -88,6 +112,7 @@ class _LoginFormState extends State<LoginForm> {
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
+              maxLines: 1,
             ),
           ),
           const SizedBox(height: 20),

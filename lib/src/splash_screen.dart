@@ -32,7 +32,6 @@ class _SplashScreenState extends State<SplashScreen> {
       );
     } else {
       final isRegistered = await authProvider.isUserRegistered();
-      print(isRegistered);
 
       if (isRegistered) {
         Navigator.of(context).pushReplacement(

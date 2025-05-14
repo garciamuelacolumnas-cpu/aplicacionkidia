@@ -1,6 +1,14 @@
 import 'package:get_it/get_it.dart';
+import 'package:kidia/src/features/communication/data/repositories/supabase_communication_progress_repository.dart';
+import 'package:kidia/src/features/communication/domain/repositories/communication_progress_repository.dart';
+import 'package:kidia/src/features/comprehension/data/repositories/supabase_user_progress_repository.dart';
+import 'package:kidia/src/features/comprehension/domain/repositories/user_progress_repository.dart';
+import 'package:kidia/src/features/emotions/data/repositories/supabase_user_progress_repository.dart';
+import 'package:kidia/src/features/emotions/data/services/ai_emotion_service.dart';
+import 'package:kidia/src/features/emotions/domain/repositories/user_progress_repository.dart';
+import 'package:kidia/src/features/emotions/domain/usecases/generate_emotion_question_use_case.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
+import 'package:kidia/src/core/services/tts_service.dart';
 import 'src/features/auth/data/datasources/auth_remote_data_source.dart';
 import 'src/features/auth/data/repositories/auth_repository_impl.dart';
 import 'src/features/auth/domain/repositories/auth_repository.dart';
@@ -19,11 +27,22 @@ Future<void> init() async {
   sl.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSource(client: supabaseClient),
   );
+  sl.registerLazySingleton<SupabaseClient>(() => supabaseClient);
+  sl.registerLazySingleton<TtsService>(() => TtsService());
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(remoteDataSource: sl()),
   );
+  sl.registerLazySingleton<EmotionsProgressRepository>(
+    () => SupabaseEmotionsProgressRepository(sl<SupabaseClient>()),
+  );
+  sl.registerLazySingleton<CommunicationProgressRepository>(
+    () => SupabaseCommunicationProgressRepository(sl<SupabaseClient>()),
+  );
+  // en init()
+  sl.registerLazySingleton<ComprehensionProgressRepository>(
+      () => SupabaseComprehensionProgressRepository(sl<SupabaseClient>()));
 
   // Use Cases
   sl.registerLazySingleton<SignInUseCase>(() => SignInUseCase(sl()));

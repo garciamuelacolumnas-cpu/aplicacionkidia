@@ -106,14 +106,16 @@ class _RegisterFormState extends State<RegisterForm> {
   }
 
   void _openTermsUrl() async {
-    final Uri url = Uri.parse('https://github.com/ELCalvin14');
+    final Uri url =
+        Uri.parse('https://elcalvin14.github.io/politics.kidia.github.io/');
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }
   }
 
   void _openConditionUrl() async {
-    final Uri url = Uri.parse('https://github.com/ELCalvin14');
+    final Uri url =
+        Uri.parse('https://elcalvin14.github.io/politics.kidia.github.io/');
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }
@@ -297,6 +299,7 @@ class _RegisterFormState extends State<RegisterForm> {
     });
 
     try {
+      final String userId = supabaseService.client.auth.currentUser!.id;
       final String nombreTutor = nombreTutorController.text;
       final String apellidosTutor = apellidosTutorController.text;
       final String nombrePaciente = nombrePacienteController.text;
@@ -308,12 +311,13 @@ class _RegisterFormState extends State<RegisterForm> {
           .toList();
       final String nivelAutismo = nivelAutismoController.text;
       final DateTime timestamp = DateTime.now();
-      final DateFormat dateFormat = DateFormat('yyyy/MM/dd');
+      final DateFormat dateFormat = DateFormat('dd/MM/yyyy'); // <- corregido
       final DateTime timestampBirth =
           dateFormat.parse(fechaNacimientoController.text).toUtc();
 
+      // Datos para la tabla 'profiles'
       final Map<String, dynamic> profileData = {
-        'id': supabaseService.client.auth.currentUser?.id,
+        'id': userId,
         'email': email,
         'tutorname': nombreTutor,
         'tutorlastname': apellidosTutor,
@@ -321,13 +325,31 @@ class _RegisterFormState extends State<RegisterForm> {
         'userlastname': apellidoPaciente,
         'avatar_url': avatarUrl,
         'register': true,
-        'opportunity_areas': areasSeleccionadas,
-        'level': nivelAutismo,
-        'updated_at': timestamp.toIso8601String(),
         'birthday': timestampBirth.toIso8601String(),
+        'updated_at': timestamp.toIso8601String(),
       };
 
-      await supabaseService.client.from('profiles').upsert(profileData);
+      // Datos para la tabla 'user_progress_profiles'
+      final Map<String, dynamic> progressData = {
+        'id': userId,
+        'specialist_id': null, // inicializar si aplica
+        'opportunity_areas': areasSeleccionadas,
+        'area_details': {
+          for (var area in areasSeleccionadas)
+            area: areaDetailControllers[area]?.text ?? ""
+        },
+        'activities': '[]', // inicialmente vacío
+        'level': nivelAutismo,
+        'created_at': timestamp.toIso8601String(),
+      };
+
+      // Inserción simultánea
+      await Future.wait([
+        supabaseService.client.from('profiles').upsert(profileData),
+        supabaseService.client
+            .from('user_progress_profiles')
+            .upsert(progressData),
+      ]);
 
       if (mounted) {
         Navigator.of(context).pushReplacement(

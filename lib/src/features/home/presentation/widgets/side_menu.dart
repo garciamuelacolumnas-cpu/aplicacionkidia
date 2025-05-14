@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kidia/src/features/home/presentation/pages/app_info_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/areas_of_opportunity_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/report_page.dart';
 import '../../../../core/constants/palette.dart';
 
 class SideMenu extends StatelessWidget {
@@ -12,49 +15,70 @@ class SideMenu extends StatelessWidget {
         children: <Widget>[
           DrawerHeader(
             decoration: const BoxDecoration(
-              color: Palette.primaryColor,
+              gradient: LinearGradient(
+                colors: [Palette.primaryColor, Colors.blueAccent],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
             ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  'assets/images/logo/kidia_logo2.png',
-                  width: 130,
-                  height: 130,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(
+                    30), // Ajusta el padding para modificar el tamaño de la silueta
+                child: Image.asset(
+                  'assets/images/logo/kidia_logo.png',
+                  fit: BoxFit.contain,
                 ),
-                const SizedBox(height: 5),
-              ],
+              ),
             ),
           ),
           ListTile(
             leading: const Icon(Icons.home),
             title: const Text('Inicio'),
-            onTap: () {},
+            onTap: () {
+              Navigator.pop(context);
+            },
           ),
           ListTile(
             leading: const Icon(Icons.bar_chart),
-            title: const Text('Avance'),
+            title: const Text('Avance/Historico'),
             onTap: () {},
           ),
           ListTile(
             leading: const Icon(Icons.report),
-            title: const Text('Informe'),
-            onTap: () {},
+            title: const Text('Informe/Reportes'),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const InformePage()),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.emoji_objects),
             title: const Text('Áreas de oportunidad'),
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const AreasOfOpportunityPage()),
+              );
+            },
           ),
           ListTile(
-            leading: const Icon(Icons.person),
-            title: const Text('Perfil'),
+            leading: const Icon(Icons.settings),
+            title: const Text('Configuración'),
             onTap: () {},
           ),
           ListTile(
             leading: const Icon(Icons.info),
             title: const Text('Información de la App'),
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AppInfoPage()),
+              );
+            },
           ),
         ],
       ),

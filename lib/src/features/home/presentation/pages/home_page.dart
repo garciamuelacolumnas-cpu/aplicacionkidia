@@ -1,13 +1,18 @@
 // lib/src/features/home/presentation/pages/home_page.dart
 import 'package:flutter/material.dart';
-import 'package:kidia/src/features/activities/presentation/pages/autonomy_page.dart';
-import 'package:kidia/src/features/activities/presentation/pages/educational_activities.dart';
-import 'package:kidia/src/features/activities/presentation/pages/languaje_page.dart';
+import 'package:kidia/src/features/autonomia/presentation/pages/autonomy_page.dart';
 import 'package:kidia/src/features/auth/data/supabase_service.dart';
+import 'package:kidia/src/features/communication/presentation/pages/communication_page.dart';
+import 'package:kidia/src/features/comprehension/presentation/pages/comprehension_page.dart';
+import 'package:kidia/src/features/home/presentation/widgets/category_button_shimmer.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:kidia/src/features/educational/presentation/pages/educational_page.dart';
+import 'package:kidia/src/features/emotions/presentation/pages/emotions_page.dart';
 import 'package:kidia/src/features/home/presentation/widgets/category_button.dart';
 import 'package:kidia/src/features/home/presentation/widgets/profile_popup.dart';
 import 'package:kidia/src/features/home/presentation/widgets/side_menu.dart';
 import 'package:kidia/src/core/constants/palette.dart';
+import 'package:kidia/src/features/language/presentation/pages/language_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class PatientHomePage extends StatefulWidget {
@@ -26,34 +31,60 @@ class _HomePageState extends State<PatientHomePage> {
   String? avatarEmail;
   String? avatarName;
   String? avatarLastName;
+  String? avatarTutorName;
+  String? avatarTutorLastName;
+  int? avatarAge;
   List<String> opportunityAreas = [];
 
-  // Cargar datos del perfil
   Future<void> _loadUserProfile() async {
     setState(() {
       _isLoading = true;
     });
 
     final userId = Supabase.instance.client.auth.currentUser?.id;
+
     if (userId != null) {
       try {
-        final response = await supabaseService.client
+        // Obtiene los datos básicos del perfil desde "profiles"
+        final profileResponse = await supabaseService.client
             .from('profiles')
             .select()
             .eq('id', userId)
             .single();
 
+        // Obtiene las opportunity_areas desde "user_progress_profiles"
+        final progressResponse = await supabaseService.client
+            .from('user_progress_profiles')
+            .select('opportunity_areas')
+            .eq('id', userId)
+            .single();
+
         setState(() {
-          avatarUrl = response['avatar_url'];
-          avatarEmail = response['email'];
-          avatarName = response['username'];
-          avatarLastName = response['userlastname'];
+          avatarUrl = profileResponse['avatar_url'];
+          avatarEmail = profileResponse['email'];
+          avatarName = profileResponse['username'];
+          avatarLastName = profileResponse['userlastname'];
+          avatarTutorName = profileResponse['tutorname'];
+          avatarTutorLastName = profileResponse['tutorlastname'];
+          final age = profileResponse['birthday'];
+          if (age != null) {
+            final birthDate = DateTime.parse(age);
+            final now = DateTime.now();
+            final calculatedAge = now.year -
+                birthDate.year -
+                ((now.month < birthDate.month ||
+                        (now.month == birthDate.month &&
+                            now.day < birthDate.day))
+                    ? 1
+                    : 0);
+            avatarAge = calculatedAge;
+          }
           avatarUid = userId;
           opportunityAreas =
-              List<String>.from(response['opportunity_areas'] ?? []);
+              List<String>.from(progressResponse['opportunity_areas'] ?? []);
         });
       } catch (error) {
-        // Manejo de errores
+        if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Error al cargar el perfil: $error')),
         );
@@ -74,22 +105,20 @@ class _HomePageState extends State<PatientHomePage> {
   void _navigateToCategory(String category) {
     switch (category) {
       case 'Educacional':
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => const LetterDrawingPage(),
-            ));
+        Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const EducationalPage()));
         break;
       case 'Autonomía':
         Navigator.push(
             context, MaterialPageRoute(builder: (_) => const AutonomiaPage()));
         break;
       case 'Emociones':
-        null;
+        Navigator.push(
+            context, MaterialPageRoute(builder: (_) => const EmotionsPage()));
         break;
       case 'Lenguaje':
         Navigator.push(
-            context, MaterialPageRoute(builder: (_) => const LenguajePage()));
+            context, MaterialPageRoute(builder: (_) => const LanguagePage()));
         break;
       case 'Sensorial':
         Navigator.pushNamed(context, '/sensorial');
@@ -98,8 +127,12 @@ class _HomePageState extends State<PatientHomePage> {
         Navigator.pushNamed(context, '/conducta');
         break;
       case 'Comprensión':
-        Navigator.pushNamed(context, '/comprension');
+        Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const ComprehensionPage()));
         break;
+      case 'Comunicación':
+        Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const CommunicationPage()));
       default:
         break;
     }
@@ -112,7 +145,7 @@ class _HomePageState extends State<PatientHomePage> {
       case 'Autonomía':
         return 'assets/images/autonomy_logo.png';
       case 'Emociones':
-        return 'assets/images/emotion_logo.png';
+        return 'assets/images/emotion_logo.jpg';
       case 'Lenguaje':
         return 'assets/images/languaje_logo.png';
       case 'Sensorial':
@@ -120,9 +153,11 @@ class _HomePageState extends State<PatientHomePage> {
       case 'Conducta':
         return 'assets/images/conduct_logo.png';
       case 'Comprensión':
-        return 'assets/images/comprehension_logo.png';
+        return 'assets/images/comprehension_logo.jpg';
+      case 'Comunicación':
+        return 'assets/images/comunication_logo.jpg';
       default:
-        return 'assets/images/comprehension_logo.png';
+        return 'assets/images/comprehension_logo.jpg';
     }
   }
 
@@ -136,6 +171,9 @@ class _HomePageState extends State<PatientHomePage> {
           name: avatarName ?? "",
           lastName: avatarLastName ?? "",
           uid: avatarUid!,
+          tutorName: avatarTutorName ?? "",
+          tutorLastName: avatarTutorLastName ?? "",
+          age: avatarAge ?? 0,
         ),
       );
     }
@@ -165,20 +203,69 @@ class _HomePageState extends State<PatientHomePage> {
                     backgroundImage: NetworkImage(avatarUrl!),
                   ),
                 )
-              : const CircularProgressIndicator(),
+              : GestureDetector(
+                  onTap: null,
+                  child: CircleAvatar(
+                    backgroundColor: Palette.secondaryColor,
+                    child: Icon(
+                      Icons.person,
+                      color: Palette.primaryColor,
+                      size: MediaQuery.of(context).size.width * 0.08,
+                    ),
+                  )),
           const SizedBox(width: 10)
         ],
       ),
       drawer: const SideMenu(),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? Center(
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                child: Shimmer.fromColors(
+                  baseColor: Colors.grey.shade300,
+                  highlightColor: Colors.grey.shade100,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 270,
+                        height: 34,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        width: 180,
+                        height: 35,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 10,
+                        children: List.generate(
+                            6, (_) => const CategoryButtonPlaceholder()),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            )
           : Center(
               child: Column(
                 children: [
                   const SizedBox(height: 20),
                   Text(
-                    'Bienvenido $avatarName',
+                    '¡Hola! $avatarName',
                     style: Theme.of(context).textTheme.headlineMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   Text(
                     '¡Vamos a practicar!',

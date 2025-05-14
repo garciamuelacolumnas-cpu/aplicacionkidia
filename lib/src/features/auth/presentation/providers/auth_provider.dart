@@ -63,6 +63,30 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<void> signUpWithPassword(String email, String password) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final res = await supabase.Supabase.instance.client.auth.signUp(
+        email: email,
+        password: password,
+      );
+      if (res.session == null) {
+        // No se creó sesión, probablemente credenciales incorrectas.
+        throw Exception("Credenciales incorrectas");
+      }
+      // Si se crea sesión al registrarse, el listener onAuthStateChange
+      // ya actualizará _currentUser.
+    } catch (e) {
+      print("Error en signUp: $e");
+      rethrow;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> signInwithPassword(String email, String password) async {
     _isLoading = true;
     notifyListeners();
@@ -94,25 +118,24 @@ class AuthProvider extends ChangeNotifier {
     if (_currentUser == null) return false;
 
     final supabaseClient = supabase.Supabase.instance.client;
+
     try {
       final response = await supabaseClient
           .from('profiles')
-          .select('register')
+          .select('register, username, userlastname')
           .eq('id', _currentUser!.id)
           .maybeSingle();
 
-      if (response == null) {
-        return false;
-      }
+      if (response == null) return false;
 
-      final data = response;
-      if (data['register'] != null) {
-        return data['register'] as bool;
-      } else {
-        return false;
-      }
+      final isRegisterTrue = response['register'] == true;
+      final hasName = (response['username'] ?? '').toString().isNotEmpty;
+      final hasLastname =
+          (response['userlastname'] ?? '').toString().isNotEmpty;
+
+      return isRegisterTrue && hasName && hasLastname;
     } catch (e) {
-      print('Error al obtener el estado de registro: $e');
+      print('Error al validar el registro del usuario: $e');
       return false;
     }
   }

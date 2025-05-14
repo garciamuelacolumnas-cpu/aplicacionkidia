@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:kidia/src/features/auth/presentation/pages/login_page.dart';
-import 'package:kidia/src/features/home/presentation/widgets/qr_display_widget.dart';
+import 'package:kidia/src/features/home/data/qr_generator_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class ProfilePopup extends StatelessWidget {
+class ProfilePopup extends StatefulWidget {
   final String avatarUrl;
   final String email;
   final String name;
   final String lastName;
+  final String tutorName;
+  final String tutorLastName;
+  final int age;
   final String uid;
 
   const ProfilePopup({
@@ -16,8 +20,23 @@ class ProfilePopup extends StatelessWidget {
     required this.email,
     required this.name,
     required this.lastName,
+    required this.tutorName,
+    required this.tutorLastName,
+    required this.age,
     required this.uid,
   });
+
+  @override
+  State<ProfilePopup> createState() => _ProfilePopupState();
+}
+
+class _ProfilePopupState extends State<ProfilePopup> {
+  bool _showQr = false;
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   Future<void> _confirmSignOut(BuildContext context) async {
     final shouldSignOut = await showDialog<bool>(
@@ -52,108 +71,153 @@ class ProfilePopup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      backgroundColor:
-          Colors.transparent, // Fondo transparente para mejor diseño
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFFF2F2F2), Color(0xFFECECEC)], // Fondo claro
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, 5),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      backgroundColor: Colors.transparent,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black26, blurRadius: 10, offset: Offset(0, 4)),
+          ],
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              // Cabecera con avatar e info
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF2196F3), Color(0xFF1976D2)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
                 ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Stack(
-                  alignment: Alignment.topRight,
+                child: Column(
                   children: [
                     CircleAvatar(
-                      radius: 50,
-                      backgroundImage:
-                          avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
-                      child: avatarUrl.isEmpty
-                          ? const Icon(Icons.person,
-                              size: 50, color: Colors.grey)
+                      radius: 45,
+                      backgroundImage: widget.avatarUrl.isNotEmpty
+                          ? NetworkImage(widget.avatarUrl)
                           : null,
+                      child: widget.avatarUrl.isEmpty
+                          ? const Icon(Icons.person,
+                              size: 50, color: Colors.white)
+                          : null,
+                      backgroundColor: Colors.white.withOpacity(0.1),
                     ),
-                    GestureDetector(
-                      onTap: () {
-                        showDialog(
-                          context: context,
-                          builder: (context) => QRDisplayWidget(uid: uid),
-                        );
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200], // Fondo claro para el QR
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 5,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.qr_code_2,
-                          size: 24,
-                          color: Colors.blueAccent,
-                        ),
+                    const SizedBox(height: 10),
+                    Text(
+                      "${widget.name} ${widget.lastName}",
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
                       ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(widget.email,
+                        style: const TextStyle(color: Colors.white70)),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text("👨‍🏫 Tutor: ${widget.tutorName} ${widget.tutorLastName}",
+                  style: const TextStyle(fontSize: 16)),
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text("🎂 Edad del paciente: ${widget.age} años",
+                    style: const TextStyle(fontSize: 16)),
+              ),
+              const SizedBox(height: 20),
+
+              // Botón desplegable QR
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _showQr = !_showQr;
+                  });
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.qr_code, color: Colors.blueAccent),
+                    const SizedBox(width: 8),
+                    Text(
+                      _showQr ? "Ocultar código QR" : "Mostrar código QR",
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blueAccent),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(
+                      _showQr
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      color: Colors.blueAccent,
                     ),
                   ],
                 ),
-                const SizedBox(height: 15),
-                Text(
-                  email,
-                  style: const TextStyle(fontSize: 16, color: Colors.black54),
+              ),
+              const SizedBox(height: 10),
+
+              // QR Expandible
+              AnimatedCrossFade(
+                duration: const Duration(milliseconds: 300),
+                crossFadeState: _showQr
+                    ? CrossFadeState.showFirst
+                    : CrossFadeState.showSecond,
+                firstChild: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.grey[100],
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Column(
+                        children: [
+                          QRGeneratorService.generateQRCode(widget.uid, 180),
+                          const SizedBox(height: 10),
+                          const Text(
+                            "Escanea este código para que tu especialista pueda reconocerte.",
+                            textAlign: TextAlign.center,
+                            style:
+                                TextStyle(fontSize: 13, color: Colors.black54),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                 ),
-                const SizedBox(height: 10),
-                const Divider(height: 2, color: Colors.grey),
-                const SizedBox(height: 10),
-                Text(
-                  "$name $lastName",
-                  style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87),
+                secondChild: const SizedBox.shrink(),
+              ),
+              const SizedBox(height: 10),
+
+              // Botón cerrar sesión
+              ElevatedButton.icon(
+                onPressed: () => _confirmSignOut(context),
+                icon: const Icon(Icons.logout, color: Colors.white),
+                label: const Text("Cerrar Sesión"),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blueAccent,
+                  foregroundColor: Colors.white,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 30, vertical: 14),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                 ),
-                const SizedBox(height: 20),
-                ElevatedButton.icon(
-                  onPressed: () => _confirmSignOut(context),
-                  icon: const Icon(Icons.logout, color: Colors.white),
-                  label: const Text("Cerrar Sesión"),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 12),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

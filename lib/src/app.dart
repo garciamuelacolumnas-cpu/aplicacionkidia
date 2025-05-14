@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:kidia/src/core/themes/app_theme.dart';
+import 'package:kidia/src/evidence/evidence.dart';
 import 'package:kidia/src/features/auth/presentation/providers/auth_provider.dart';
+import 'package:kidia/src/features/educational/presentation/pages/educational_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/home_page.dart';
 import '../injection_container.dart' as di;
 import 'package:kidia/src/splash_screen.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +16,7 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider<AuthProvider>(
       create: (_) => di.sl<AuthProvider>(),
       child: MaterialApp(
-          title: 'KID-IA APP',
+          title: 'KID-IA',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
           home: const SplashScreen()),
