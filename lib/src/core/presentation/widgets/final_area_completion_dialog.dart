@@ -1,14 +1,12 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FinalAreaCompletionDialog extends StatefulWidget {
   final VoidCallback onContinue;
-
-  const FinalAreaCompletionDialog({
-    super.key,
-    required this.onContinue,
-  });
+  const FinalAreaCompletionDialog({Key? key, required this.onContinue})
+      : super(key: key);
 
   @override
   State<FinalAreaCompletionDialog> createState() =>
@@ -16,7 +14,21 @@ class FinalAreaCompletionDialog extends StatefulWidget {
 }
 
 class _FinalAreaCompletionDialogState extends State<FinalAreaCompletionDialog> {
-  late ConfettiController _confettiController;
+  late final ConfettiController _confettiController;
+  final AudioPlayer _player = AudioPlayer();
+
+  bool _soundEnabled = true;
+  int _soundFinalChoice = 0;
+
+  static const _kEnabledKey = 'soundEnabled';
+  static const _kFinalKey = 'soundFinalChoice';
+
+  static const _finalSounds = [
+    'sounds/success1.mp3',
+    'sounds/success2.mp3',
+    'sounds/success3.mp3',
+    'sounds/success4.mp3',
+  ];
 
   @override
   void initState() {
@@ -24,11 +36,29 @@ class _FinalAreaCompletionDialogState extends State<FinalAreaCompletionDialog> {
     _confettiController =
         ConfettiController(duration: const Duration(seconds: 5));
     _confettiController.play();
+
+    _loadPrefsAndPlay();
+  }
+
+  Future<void> _loadPrefsAndPlay() async {
+    final prefs = await SharedPreferences.getInstance();
+    _soundEnabled = prefs.getBool(_kEnabledKey) ?? true;
+    _soundFinalChoice = prefs.getInt(_kFinalKey) ?? 0;
+
+    if (_soundEnabled) {
+      final path = _finalSounds[_soundFinalChoice];
+      try {
+        await _player.play(AssetSource(path));
+      } catch (e, st) {
+        debugPrint('Error al reproducir $path → $e\n$st');
+      }
+    }
   }
 
   @override
   void dispose() {
     _confettiController.dispose();
+    _player.dispose();
     super.dispose();
   }
 

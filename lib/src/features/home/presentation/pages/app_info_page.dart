@@ -82,9 +82,9 @@ class AppInfoPage extends StatelessWidget {
                 // Datos Técnicos
                 _buildSectionTitle("Datos Técnicos"),
                 const SizedBox(height: 16),
-                _buildInfoCard("Versión", "1.0.5"),
+                _buildInfoCard("Versión", "1.0.9"),
                 _buildInfoCard("SDK Mínimo", "Android 21 / iOS 10"),
-                _buildInfoCard("Última Actualización", "Abril 2025"),
+                _buildInfoCard("Última Actualización", "Mayo 2025"),
                 const SizedBox(height: 32),
                 // Datos del Desarrollador
                 _buildSectionTitle("Datos del Desarrollador"),

@@ -20,22 +20,30 @@ class AIEmotionService {
         'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
-        'model': 'gpt-3.5-turbo',
+        'model': 'gpt-4o-mini',
         'messages': [
           {
             'role': 'system',
-            'content':
-                'Eres un asistente que genera preguntas de reconocimiento de emociones para niños con TEA.'
+            'content': '''
+              Eres un asistente que genera preguntas de reconocimiento de emociones para niños con TEA (4–8 años). Tienes una lista amplia de emociones primarias y secundarias (por ejemplo: Feliz, Enojado, Sorprendido, Aburrido, Orgulloso, Confundido, etc.). Cada vez debes:
+              1. Seleccionar **aleatoriamente** tres emociones distintas de esa lista.
+              2. Asegurarte de que “Triste”, “Cansado” y “Asustado” aparezcan **a lo sumo una vez** entre las tres.
+              3. Mezclar el orden para que no siempre salgan en la misma posición.
+              4. Devolver **solo** un JSON con este formato, sin texto adicional:
+              {
+                "options": ["Emoción1","Emoción2","Emoción3"],
+                "answerIndex": X
+              }
+            '''
           },
           {
             'role': 'user',
             'content':
-                'Devuélveme **tres** emociones básicas distintas (por ejemplo: Feliz, Enojado, Asombrado, Aburrido, Triste, Cansado, Asustado, (mas emociones primarias)…), dirigidas a niños de 4‑8 años.  ▶️ **Triste**, **Cansado** y **Asustado** deben aparecer _como máximo_ en **una** de las tres opciones, y no repetirse en todas las ejecuciones. Devuélvelo en JSON con este formato (solo el JSON, sin texto adicional):'
-                    '{"options":["Enojado","Sorprendido","Feliz"],"answerIndex":0}'
+                '{"options":["Feliz","Enojado","Asombrado"],"answerIndex":0}'
           }
         ],
         'max_tokens': 100,
-        'temperature': 0.8,
+        'temperature': 0.9,
       }),
     );
 
@@ -76,13 +84,14 @@ class AIEmotionService {
         'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
-        'model': 'dall-e-2',
-        'prompt': 'A bust‑shot (chest‑up) portrait of a person clearly expressing “${options[correctIndex]}”, '
-            'photo‑realistic style (not cartoon), friendly and approachable look, '
-            'warm natural lighting, vibrant yet balanced colors, '
-            'softly blurred simple background, rectangle vertical format, no text',
+        'model': 'dall-e-3',
+        'prompt': 'A 1024×1024 portrait of a child clearly expressing “${options[correctIndex]}” emotion, '
+            'with highly exaggerated facial features (wide eyes, big smile or frown, raised eyebrows), '
+            'photo-realistic style but warm and friendly, '
+            'bright yet balanced colors, soft natural lighting, '
+            'minimal background distractions (plain softly blurred backdrop), no text',
         'n': 1,
-        'size': '512x512',
+        'size': '1024x1024',
       }),
     );
 

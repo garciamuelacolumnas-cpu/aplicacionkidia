@@ -7,7 +7,7 @@ class AICommunicationService {
   final String apiKey;
   AICommunicationService(this.apiKey);
 
-  Future<CommunicationQuestion> generateQuestion() async {
+  Future<List<CommunicationQuestion>> generateQuestions() async {
     final res = await http.post(
       Uri.parse('https://api.openai.com/v1/chat/completions'),
       headers: {
@@ -15,19 +15,24 @@ class AICommunicationService {
         'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
-        'model': 'gpt-3.5-turbo',
+        'model': 'gpt-4o-mini',
         'messages': [
           {
             'role': 'system',
             'content':
-                'Eres un asistente que propone situaciones de comunicación muy básicas para niños con TEA (autismo).'
+                'Eres un asistente que propone situaciones de comunicación muy básicas y variadas para niños con TEA (autismo), 4–8 años. Cada vez debe ser algo nuevo.'
           },
           {
             'role': 'user',
             'content': '''
-              Crea una situación BREVE (una sola frase) diferente cada vez, por ejemplo: “Tu amigo te ofrece ayuda con la tarea, ¿Que podrías decir para pedirlo de forma amable?”.  
-              Después devuelve 3 opciones de respuesta (cada una máximo 3–4 palabras), e indica con `answerIndex` cuál es la más amable.  
-              Responde SOLO en JSON con este formato, sin texto adicional:
+              Devuélveme **cinco** situaciones diferentes, cada una con este formato JSON (sin texto extra):
+              Cada una tiene que ser una situación breve diferente con una pregunte con enfoque diferente tambien, por ejemplo: “Tu hermanito rompió tu dibujo, ¿qué le podrías decir?”.
+              Luego devuelve EXACTAMENTE 3 OPCIONES DE RESPUESTA en un orden aleatorio (cada una de máximo 3–4 palabras) con estas características, NO TIENEN QUE ESTAR EN ESE ORDEN, REVUELVELAS EN CADA UNA QUE HAGAS:
+              Una respuesta NEGATIVA (rechazo suave).
+              Una respuesta AMABLE y EDUCATIVA (agradecimiento o petición de disculpa).
+              Una respuesta DIVERTIDA o SORPRENDENTE (fuera de contexto).
+              Marca con `answerIndex` la opción más amable.
+              RESPONDE SOLO EN JSON con este formato y REVUELVE EL ORDEN RESPUESTAS EN CADA SITUACION QUE ESTE EN UN LUGAR DIFERENTE, sin nada más ni texto extra:
 
               {
                 "prompt": "…",
@@ -37,39 +42,28 @@ class AICommunicationService {
             '''
           }
         ],
-        'max_tokens': 100,
-        'temperature': 0.5,
+        'max_tokens': 600,
+        'temperature': 0.9,
       }),
     );
-    if (res.statusCode != 200) throw Exception('OpenAI chat error');
 
-    // **USAR UTF8** al decodificar
-    final decodedBody =
+    if (res.statusCode != 200) {
+      throw Exception('OpenAI chat error: HTTP ${res.statusCode}');
+    }
+
+    final decoded =
         jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     final raw =
-        (decodedBody['choices'] as List).first['message']['content'] as String;
+        (decoded['choices'] as List).first['message']['content'] as String;
+    final jsonList = jsonDecode(raw.trim()) as List<dynamic>;
 
-    // Extrae JSON tal y como antes (o bien objeto standard)
-    final trimmed = raw.trim();
-    dynamic data;
-    if (trimmed.startsWith('{')) {
-      data = jsonDecode(trimmed);
-    } else {
-      data = extractValidJson(trimmed);
-    }
-
-    if (data is! Map<String, dynamic>) {
-      throw Exception('Formato JSON inesperado: $raw');
-    }
-
-    final prompt = data['prompt'] as String;
-    final options = List<String>.from(data['options'] as List<dynamic>);
-    final correctIdx = data['answerIndex'] as int;
-
-    return CommunicationQuestion(
-      prompt: prompt,
-      options: options,
-      correctIndex: correctIdx,
-    );
+    return jsonList.map((e) {
+      final m = e as Map<String, dynamic>;
+      return CommunicationQuestion(
+        prompt: m['prompt'] as String,
+        options: List<String>.from(m['options']),
+        correctIndex: m['answerIndex'] as int,
+      );
+    }).toList();
   }
 }

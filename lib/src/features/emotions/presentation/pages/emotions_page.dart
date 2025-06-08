@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
+import 'package:kidia/src/core/presentation/widgets/animated_ai_loader.dart';
 import 'package:kidia/src/core/presentation/widgets/final_area_completion_dialog.dart';
 import 'package:kidia/src/core/presentation/widgets/succes_dialog.dart';
 import 'package:kidia/src/features/emotions/data/services/ai_emotion_service.dart';
+import 'package:kidia/src/features/emotions/presentation/widgets/typewriter_text.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../domain/entities/emotion_question.dart';
 import '../../domain/entities/activity.dart';
@@ -167,15 +169,8 @@ class _EmotionsPageState extends State<EmotionsPage> {
         future: _futureQuestion,
         builder: (ctx, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
-                  Text('Creando tu actividad…', style: TextStyle(fontSize: 16)),
-                ],
-              ),
+            return const AnimatedAILoader(
+              imagePath: 'assets/images/logo/opeai_logo.png',
             );
           }
           if (snap.hasError) {
@@ -233,6 +228,8 @@ class _EmotionsPageState extends State<EmotionsPage> {
                             '1. Observa la imagen.\n'
                             '2. Selecciona cómo se siente la persona de la imagen.\n'
                             '3. Pulsa tu respuesta.',
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w500),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -252,6 +249,56 @@ class _EmotionsPageState extends State<EmotionsPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const TypewriterText(
+                              text: 'Mira la imagen y escoge una emoción',
+                              textAlign: TextAlign.center,
+                              textStyle: TextStyle(
+                                color: Colors.white,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.network(
+                                q.imageUrl,
+                                height: 200,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            ...List.generate(q.options.length, (i) {
+                              return Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 6),
+                                child: ElevatedButton(
+                                  onPressed: !_answered
+                                      ? () => _checkAnswer(q, i)
+                                      : null,
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF00A67E),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 18),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    elevation: 4,
+                                  ),
+                                  child: Text(
+                                    q.options[i],
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }),
+                            const SizedBox(height: 12),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -315,46 +362,6 @@ class _EmotionsPageState extends State<EmotionsPage> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 12),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.network(
-                                q.imageUrl,
-                                height: 200,
-                                width: double.infinity,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            ...List.generate(q.options.length, (i) {
-                              return Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 6),
-                                child: ElevatedButton(
-                                  onPressed: !_answered
-                                      ? () => _checkAnswer(q, i)
-                                      : null,
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF00A67E),
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 18),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    elevation: 4,
-                                  ),
-                                  child: Text(
-                                    q.options[i],
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }),
                           ],
                         ),
                       ),

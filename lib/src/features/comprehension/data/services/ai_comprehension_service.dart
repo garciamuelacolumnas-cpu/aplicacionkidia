@@ -20,7 +20,7 @@ class AIComprehensionService {
         'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
-        'model': 'gpt-3.5-turbo',
+        'model': 'gpt-4o-mini',
         'messages': [
           {
             'role': 'system',
@@ -37,7 +37,7 @@ class AIComprehensionService {
           }
         ],
         'max_tokens': 150,
-        'temperature': 0.7,
+        'temperature': 0.9,
       }),
     );
 
@@ -80,12 +80,12 @@ class AIComprehensionService {
         'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
-        'model': 'dall-e-2',
+        'model': 'dall-e-3',
         'prompt': 'Create a simple 2D animated-style scene illustrating: "$scenario". '
             'Clean lines, flat vibrant colors, minimal shading, friendly look, '
-            'landscape format (256×256), plain softly blurred background, no text.',
+            'landscape format (1024x1024), plain softly blurred background, no text.',
         'n': 1,
-        'size': '256x256',
+        'size': '1024x1024',
       }),
     );
 

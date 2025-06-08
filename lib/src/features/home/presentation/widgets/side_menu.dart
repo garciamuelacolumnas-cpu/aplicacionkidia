@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kidia/src/features/home/presentation/pages/app_info_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/areas_of_opportunity_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/report_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/settings_page.dart';
 import '../../../../core/constants/palette.dart';
 
 class SideMenu extends StatelessWidget {
@@ -68,7 +69,12 @@ class SideMenu extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.settings),
             title: const Text('Configuración'),
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SettingsPage()),
+              );
+            },
           ),
           ListTile(
             leading: const Icon(Icons.info),

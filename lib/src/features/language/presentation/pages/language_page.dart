@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
+import 'package:kidia/src/core/presentation/widgets/animated_ai_loader.dart';
 import 'package:kidia/src/core/services/openai_service.dart';
 import 'package:kidia/src/core/presentation/widgets/final_area_completion_dialog.dart';
 import 'package:kidia/src/core/presentation/widgets/succes_dialog.dart';
@@ -82,6 +83,13 @@ class _LanguagePageState extends State<LanguagePage> {
   Future<void> _speakPhrase(String phrase) async {
     await _flutterTts.setLanguage("es-ES");
     await _flutterTts.setPitch(1.0);
+    await _flutterTts.setIosAudioCategory(
+      IosTextToSpeechAudioCategory.playback,
+      [
+        IosTextToSpeechAudioCategoryOptions.defaultToSpeaker,
+        IosTextToSpeechAudioCategoryOptions.allowBluetooth,
+      ],
+    );
     await _flutterTts.speak(phrase);
   }
 
@@ -511,15 +519,20 @@ class _LanguagePageState extends State<LanguagePage> {
   }
 
   Widget _buildInstructions() {
-    return const Padding(
-      padding: EdgeInsets.all(14),
-      child: Text(
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
+        ],
+      ),
+      child: const Text(
         "INSTRUCCIONES:\n\n1) Escucha la frase presionando \"Escuchar\".\n2) Presiona \"Grabar\" y di la frase.\n3) Si la pronuncias bien, pasarás a la siguiente frase!",
-        style: TextStyle(
-          fontSize: 15,
-          fontWeight: FontWeight.w500,
-        ),
         textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
       ),
     );
   }
@@ -533,7 +546,9 @@ class _LanguagePageState extends State<LanguagePage> {
         backgroundColor: Palette.primaryColor,
       ),
       body: _isLoadingIA
-          ? const Center(child: CircularProgressIndicator())
+          ? const AnimatedAILoader(
+              imagePath: 'assets/images/logo/opeai_logo.png',
+            )
           : Stack(
               children: [
                 Container(
@@ -563,11 +578,10 @@ class _LanguagePageState extends State<LanguagePage> {
                             _buildOpenAICard(frase),
                             const SizedBox(height: 30),
                             _buildRecordButton(),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 60),
                             _buildRecognizedText(),
-                            const Spacer(),
+                            const SizedBox(height: 60),
                             _buildDotsIndicator(index),
-                            const SizedBox(height: 20),
                           ],
                         ),
                       ),

@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
-import 'package:kidia/src/core/services/openai_service.dart';
 import 'package:kidia/src/features/auth/presentation/providers/auth_provider.dart';
+import 'package:kidia/src/features/autonomia/data/services/openai_service.dart';
+import 'package:kidia/src/features/autonomia/domain/entities/therapy_activity.dart';
 import 'package:kidia/src/features/autonomia/presentation/widgets/response_bubble.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -27,8 +28,8 @@ class _AutonomiaPageState extends State<AutonomiaPage>
 
   TabController? _tabController;
   File? _selectedImage;
-  List<dynamic>? photoTherapySuggestions;
-  List<dynamic>? descriptionTherapySuggestions;
+  List<TherapyActivity>? photoTherapySuggestions;
+  List<TherapyActivity>? descriptionTherapySuggestions;
   bool _isLoading = false;
   final FlutterTts flutterTts = FlutterTts();
   bool isPlaying = false;
@@ -97,68 +98,25 @@ class _AutonomiaPageState extends State<AutonomiaPage>
         );
       },
     );
-
-    final XFile? image = await _picker.pickImage(source: ImageSource.camera);
-
-    if (image != null) {
-      setState(() {
-        _selectedImage = File(image.path);
-        photoTherapySuggestions = null;
-      });
-
+    final XFile? x = await _picker.pickImage(source: ImageSource.camera);
+    if (x != null) {
       setState(() {
         _isLoading = true;
+        _selectedImage = File(x.path);
       });
-
-      const prompt = """
-        Analiza detalladamente la imagen proporcionada y detecta los objetos presentes en el entorno (por ejemplo, muebles, ventanas, puertas, elementos decorativos, etc.).  
-        A continuación, genera dos sugerencias de terapia ocupacional orientadas a mejorar la autonomía en pacientes con autismo, aprovechando esos objetos detectados.
-
-        **Responde únicamente en formato JSON** con esta estructura:
-
-        {
-          "activities": [
-            {
-              "nombre": "Título corto de la actividad",
-              "descripcion": "Breve explicación de la actividad",
-              "pasos": ["Paso 1", "Paso 2", ...],
-              "detectedObjects": ["objeto1", "objeto2", ...],
-            },
-            {
-              "nombre": "...",
-              "descripcion": "...",
-              "pasos": [...],
-              "detectedObjects": [...],
-            }
-          ]
-        }
-
-        No incluyas ningún otro texto fuera de ese JSON.
-        """;
-
-      final response = await openAIService.generateTherapySuggestions(prompt);
-
-      setState(() {
-        photoTherapySuggestions = response;
-        _isLoading = false;
-      });
+      photoTherapySuggestions = await openAIService
+          .generateTherapySuggestionsFromImage(_selectedImage!);
     }
+    setState(() => _isLoading = false);
   }
 
   Future<void> _generateTherapyFromDescription() async {
-    setState(() {
-      _isLoading = true;
-    });
-
-    final prompt =
-        "Basado en la descripción proporcionada: ${descriptionController.text}, genere dos sugerencias de terapia ocupacional. Las actividades deben centrarse en mejorar la autonomía del paciente con Autismo mediante tareas que puedan realizar en este espacio. Responde únicamente en formato JSON. El JSON debe ser un array de actividades, y cada actividad debe incluir: 'nombre', 'descripcion', 'pasos'. Ejemplo de salida: [{\"nombre\": \"Nombre de actividad\", \"descripcion\": \"Breve descripción\", \"pasos\": [\"Paso 1\", \"Paso 2\"]}]. No incluyas texto fuera del JSON.";
-
-    final response = await openAIService.generateTherapySuggestions(prompt);
-
-    setState(() {
-      descriptionTherapySuggestions = response;
-      _isLoading = false;
-    });
+    final txt = descriptionController.text.trim();
+    if (txt.isEmpty) return;
+    setState(() => _isLoading = true);
+    descriptionTherapySuggestions =
+        await openAIService.generateTherapySuggestionsFromText(txt);
+    setState(() => _isLoading = false);
   }
 
   Widget _buildPhotoTab() {
@@ -168,21 +126,18 @@ class _AutonomiaPageState extends State<AutonomiaPage>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.9),
-              borderRadius: BorderRadius.circular(15),
-              boxShadow: const [
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
                 BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 6,
-                  offset: Offset(0, 3),
-                )
+                    color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
               ],
             ),
             child: const Text(
               "Toma una foto del espacio donde el paciente realizará la actividad. Incluye todos los objetos útiles dentro del marco:",
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
           ),
@@ -329,21 +284,18 @@ class _AutonomiaPageState extends State<AutonomiaPage>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.all(15),
+            padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.9),
-              borderRadius: BorderRadius.circular(15),
-              boxShadow: const [
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
                 BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 6,
-                  offset: Offset(0, 3),
-                )
+                    color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
               ],
             ),
             child: const Text(
               "Describe el ambiente donde el paciente realizará la actividad. Sé lo más detallado posible:",
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
           ),
@@ -488,7 +440,7 @@ class _AutonomiaPageState extends State<AutonomiaPage>
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Colors.white, Color(0xffE3F2FD)],
+            colors: [Colors.white, Color(0xffB3E5FC)],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),

@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kidia/injection_container.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kidia/src/core/constants/palette.dart';
 import 'package:kidia/src/core/presentation/widgets/final_area_completion_dialog.dart';
 import 'package:kidia/src/core/presentation/widgets/succes_dialog.dart';
@@ -48,6 +50,21 @@ class _EducationalPageState extends State<EducationalPage>
   late final FlutterTts flutterTts;
   late final LetterDrawingController drawingController;
 
+  late final AudioPlayer _tracePlayer;
+  bool _soundEnabled = true;
+  int _traceChoice = 0;
+
+  static const _kEnabledKey = 'soundEnabled';
+  static const _kTracePencilKey = 'soundPencilChoice';
+
+  static const _traceSounds = [
+    'sounds/success1.mp3',
+    'sounds/success2.mp3',
+    'sounds/success3.mp3',
+    'sounds/success4.mp3',
+    'sounds/writing1.mp3',
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -58,6 +75,12 @@ class _EducationalPageState extends State<EducationalPage>
     drawingController = LetterDrawingController();
     drawingController.initialize(); // Pre-carga el modelo de ML Kit.
 
+    _tracePlayer = AudioPlayer()
+      ..setReleaseMode(ReleaseMode.loop)
+      ..setVolume(1.0);
+
+    _loadTracePrefs();
+
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
         FocusScope.of(context).unfocus();
@@ -65,9 +88,18 @@ class _EducationalPageState extends State<EducationalPage>
     });
   }
 
+  Future<void> _loadTracePrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _soundEnabled = prefs.getBool(_kEnabledKey) ?? true;
+      _traceChoice = prefs.getInt(_kTracePencilKey) ?? 0;
+    });
+  }
+
   @override
   void dispose() {
     _pageController.dispose();
+    _tracePlayer.dispose();
     _tabController.dispose(); // Dispone TabController
     drawingController.dispose();
     super.dispose();
@@ -262,12 +294,22 @@ class _EducationalPageState extends State<EducationalPage>
               borderRadius: BorderRadius.circular(20),
             ),
             child: GestureDetector(
-              onPanUpdate: (details) {
+              onPanStart: (_) async {
+                if (_soundEnabled) {
+                  await _tracePlayer.play(
+                    AssetSource(_traceSounds[_traceChoice]),
+                  );
+                }
+              },
+              onPanUpdate: (details) async {
                 setState(() {
                   points.add(details.localPosition);
                 });
               },
-              onPanEnd: (details) {
+              onPanEnd: (details) async {
+                if (_soundEnabled) {
+                  await _tracePlayer.stop();
+                }
                 points.add(Offset.zero);
               },
               child: CustomPaint(
@@ -283,12 +325,12 @@ class _EducationalPageState extends State<EducationalPage>
 
   Widget _buildInstructions() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.85),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2))
+        boxShadow: [
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
         ],
       ),
       child: const Text(
@@ -404,7 +446,7 @@ class _EducationalPageState extends State<EducationalPage>
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Colors.white, Color(0xffE3F2FD)],
+                colors: [Colors.white, Color(0xffB3E5FC)],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),

@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'package:kidia/src/features/autonomia/domain/entities/therapy_activity.dart';
+
 import 'typewriter_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -7,7 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:kidia/src/features/auth/presentation/providers/auth_provider.dart';
 
 class ResponseBubble extends StatefulWidget {
-  final List<dynamic> activities;
+  final List<TherapyActivity> activities;
   final bool isPhotoBased;
   final AuthProvider authProvider;
   final SupabaseClient supabase;
@@ -85,9 +87,9 @@ class _ResponseBubbleState extends State<ResponseBubble> {
           ),
           const SizedBox(height: 10),
           ...widget.activities.map((activity) {
-            final String nombre = activity['nombre'];
-            final String descripcion = activity['descripcion'];
-            final List<dynamic> objetos = activity['detectedObjects'];
+            final String nombre = activity.nombre;
+            final String descripcion = activity.descripcion;
+            final List<String> objetos = activity.detectedObjects ?? [];
             final String objetosText = objetos.join(', ');
             return Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
@@ -122,20 +124,22 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                         color: Colors.white70,
                       ),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: Divider(
-                        color: Colors.white24,
-                        thickness: 1,
-                        height: 1,
+                    if (widget.isPhotoBased) ...[
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: Divider(
+                          color: Colors.white24,
+                          thickness: 1,
+                          height: 1,
+                        ),
                       ),
-                    ),
-                    TypewriterText(
-                      text: 'Objetos a usar: $objetosText',
-                      textStyle: const TextStyle(
-                        color: Colors.white60,
+                      TypewriterText(
+                        text: 'Objetos a usar: $objetosText',
+                        textStyle: const TextStyle(
+                          color: Colors.white60,
+                        ),
                       ),
-                    ),
+                    ]
                   ],
                 ),
               ),
@@ -211,10 +215,10 @@ class _ResponseBubbleState extends State<ResponseBubble> {
     }
   }
 
-  void _showActivityDetails(Map<String, dynamic> activity) {
-    final String name = activity['nombre'];
-    final String description = activity['descripcion'];
-    final List<dynamic> steps = activity['pasos'] as List<dynamic>;
+  void _showActivityDetails(TherapyActivity activity) {
+    final name = activity.nombre;
+    final description = activity.descripcion;
+    final steps = activity.pasos;
 
     if (widget.descriptionFocusNode.hasFocus) {
       widget.descriptionFocusNode.unfocus();
@@ -322,6 +326,15 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                             } else {
                               await widget.flutterTts.setLanguage("es-ES");
                               await widget.flutterTts.setPitch(1.0);
+                              await widget.flutterTts.setIosAudioCategory(
+                                IosTextToSpeechAudioCategory.playback,
+                                [
+                                  IosTextToSpeechAudioCategoryOptions
+                                      .defaultToSpeaker,
+                                  IosTextToSpeechAudioCategoryOptions
+                                      .allowBluetooth,
+                                ],
+                              );
                               if (widget.isRestart) {
                                 await widget.flutterTts.stop();
                                 setStateBottomSheet(() {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
+import 'package:kidia/src/core/presentation/widgets/animated_ai_loader.dart';
 import 'package:kidia/src/core/presentation/widgets/final_area_completion_dialog.dart';
 import 'package:kidia/src/core/presentation/widgets/succes_dialog.dart';
 import 'package:kidia/src/features/comprehension/data/services/ai_comprehension_service.dart';
@@ -168,15 +169,8 @@ class _ComprehensionPageState extends State<ComprehensionPage> {
         future: _futureQuestion,
         builder: (ctx, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
-                  Text('Creando tu actividad…', style: TextStyle(fontSize: 16)),
-                ],
-              ),
+            return const AnimatedAILoader(
+              imagePath: 'assets/images/logo/opeai_logo.png',
             );
           }
           if (snap.hasError) {
@@ -235,7 +229,8 @@ class _ComprehensionPageState extends State<ComprehensionPage> {
                             '2. Lee la pregunta que aparece abajo.\n'
                             '3. Selecciona la opción que mejor describe lo que sucede.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 13),
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w500),
                           ),
                         ],
                       ),

@@ -1,26 +1,46 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SuccessDialog extends StatefulWidget {
   final VoidCallback onContinue;
   final bool success;
 
   const SuccessDialog({
-    super.key,
+    Key? key,
     required this.onContinue,
     required this.success,
-  });
+  }) : super(key: key);
 
   @override
   State<SuccessDialog> createState() => _SuccessDialogState();
 }
 
 class _SuccessDialogState extends State<SuccessDialog> {
-  late ConfettiController _confettiController;
-  late String _message;
-  late String _emoji;
-  late Color _bgColor;
+  late final ConfettiController _confettiController;
+  final AudioPlayer _player = AudioPlayer();
+
+  // Flags de sonido
+  bool _soundEnabled = true;
+  int _soundSuccessChoice = 0;
+
+  static const _kEnabledKey = 'soundEnabled';
+  static const _kSuccessKey = 'soundSuccessChoice';
+
+  // Ya inicializadas *sincrónicamente* en initState:
+  late final String _message;
+  late final String _emoji;
+  late final Color _bgColor;
+
+  static const _successSounds = [
+    'sounds/success1.mp3',
+    'sounds/success2.mp3',
+    'sounds/success3.mp3',
+    'sounds/success4.mp3',
+    'sounds/writing1.mp3',
+  ];
 
   final List<String> _successMessages = [
     "¡Eso! ¡Sigue así!",
@@ -61,26 +81,49 @@ class _SuccessDialogState extends State<SuccessDialog> {
   @override
   void initState() {
     super.initState();
-    final rand = Random();
-
+    // 1) Confetti sincrónico
     _confettiController =
         ConfettiController(duration: const Duration(seconds: 3));
-    if (widget.success) _confettiController.play();
+    if (widget.success) {
+      _confettiController.play();
+    }
 
-    _message = widget.success
-        ? _successMessages[rand.nextInt(_successMessages.length)]
-        : _failMessages[rand.nextInt(_failMessages.length)];
-
-    _emoji = widget.success
-        ? _emojisSuccess[rand.nextInt(_emojisSuccess.length)]
-        : _emojisFail[rand.nextInt(_emojisFail.length)];
-
+    // 2) Mensaje, emoji y color sincrónico
+    final rand = Random();
+    if (widget.success) {
+      _message = _successMessages[rand.nextInt(_successMessages.length)];
+      _emoji = _emojisSuccess[rand.nextInt(_emojisSuccess.length)];
+    } else {
+      _message = _failMessages[rand.nextInt(_failMessages.length)];
+      _emoji = _emojisFail[rand.nextInt(_emojisFail.length)];
+    }
     _bgColor = _bgColors[rand.nextInt(_bgColors.length)];
+
+    // 3) Carga async de prefs y sonido
+    _loadPrefsAndPlay();
+  }
+
+  Future<void> _loadPrefsAndPlay() async {
+    final prefs = await SharedPreferences.getInstance();
+    _soundEnabled = prefs.getBool(_kEnabledKey) ?? true;
+    _soundSuccessChoice = prefs.getInt(_kSuccessKey) ?? 0;
+
+    if (_soundEnabled && widget.success) {
+      final path = _successSounds[_soundSuccessChoice];
+      try {
+        await _player.play(AssetSource(path));
+      } catch (e, st) {
+        debugPrint('Error al reproducir $path → $e\n$st');
+      }
+    }
+    // refresca por si cambian cosas en la UI
+    setState(() {});
   }
 
   @override
   void dispose() {
     _confettiController.dispose();
+    _player.dispose();
     super.dispose();
   }
 
@@ -111,17 +154,16 @@ class _SuccessDialogState extends State<SuccessDialog> {
               ],
             ),
           Container(
-            width: 320, // Ancho fijo
+            width: 320,
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             decoration: BoxDecoration(
               color: _bgColor,
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [
                 BoxShadow(
-                  color: Colors.black26,
-                  blurRadius: 10,
-                  offset: Offset(0, 4),
-                )
+                    color: Colors.black26,
+                    blurRadius: 10,
+                    offset: Offset(0, 4)),
               ],
             ),
             child: Column(
@@ -144,10 +186,9 @@ class _SuccessDialogState extends State<SuccessDialog> {
                   _message,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: "ComicNeue",
-                  ),
+                      fontSize: 28,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: "ComicNeue"),
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton(
@@ -161,8 +202,7 @@ class _SuccessDialogState extends State<SuccessDialog> {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 24, vertical: 12),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   child: const Text(
                     "Continuar",

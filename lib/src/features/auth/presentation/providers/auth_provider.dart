@@ -48,12 +48,15 @@ class AuthProvider extends ChangeNotifier {
   User? _currentUser;
   User? get currentUser => _currentUser;
 
-  Future<void> signIn(String email) async {
+  Future<void> signIn(String email, {bool isSpecialist = false}) async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      await signInUseCase.call(email);
+      await signInUseCase.call(
+        email,
+        isSpecialist: isSpecialist,
+      );
     } catch (e) {
       print('Error $e');
       rethrow;

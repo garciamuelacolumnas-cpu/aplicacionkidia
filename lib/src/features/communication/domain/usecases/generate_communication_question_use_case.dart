@@ -6,7 +6,7 @@ class GenerateCommunicationQuestionUseCase {
 
   GenerateCommunicationQuestionUseCase(this._service);
 
-  Future<CommunicationQuestion> call() {
-    return _service.generateQuestion();
+  Future<List<CommunicationQuestion>> call() {
+    return _service.generateQuestions();
   }
 }

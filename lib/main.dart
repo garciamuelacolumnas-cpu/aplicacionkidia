@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:kidia/src/app.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'injection_container.dart' as di;
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 

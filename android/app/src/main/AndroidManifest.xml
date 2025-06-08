@@ -33,10 +33,16 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <!-- Accepts URIs that begin with YOUR_SCHEME://YOUR_HOST -->
+
+                <!-- Callback para pacientes -->
                 <data
-                android:scheme="io.supabase.flutterquickstart"
-                android:host="login-callback" />
+                    android:scheme="io.supabase.kidia"
+                    android:host="login-callback" />
+
+                <!-- Callback para especialistas -->
+                <data
+                    android:scheme="io.supabase.kidia"
+                    android:host="login-callback-specialist" />
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

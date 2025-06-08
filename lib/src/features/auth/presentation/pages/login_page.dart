@@ -16,6 +16,10 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   bool _navigated = false;
+  bool isSpecialist = false;
+
+  static const Color defaultBg = Color(0xFF0D47A1);
+  static const Color specialistBg = Color(0xFF2E7D32);
 
   @override
   void didChangeDependencies() async {
@@ -67,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
         return Stack(
           children: [
             Container(
-              color: Palette.primaryColor, // Fondo general
+              color: isSpecialist ? specialistBg : defaultBg,
               child: Center(
                 child: SingleChildScrollView(
                   child: Column(
@@ -87,17 +91,47 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 15),
                       // TEXTO BIENVENIDO
                       Text(
-                        'Bienvenido',
+                        isSpecialist ? 'Especialista' : 'Bienvenido',
                         style: Theme.of(context)
                             .textTheme
                             .headlineMedium
                             ?.copyWith(color: Colors.white),
                       ),
                       const SizedBox(height: 15),
+                      if (isSpecialist)
+                        const Column(
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.local_hospital,
+                                    size: 40, color: Colors.white),
+                                SizedBox(width: 12),
+                                Icon(Icons.medical_services,
+                                    size: 40, color: Colors.white),
+                                SizedBox(width: 12),
+                                Icon(Icons.healing,
+                                    size: 40, color: Colors.white),
+                              ],
+                            ),
+                            SizedBox(height: 15),
+                          ],
+                        ),
                       // FORM LOGIN
                       ChangeNotifierProvider<AuthProvider>.value(
                         value: sl<AuthProvider>(),
-                        child: const LoginForm(),
+                        child: LoginForm(
+                          onSpecialistTap: () {
+                            setState(() {
+                              if (!isSpecialist) {
+                                isSpecialist = true;
+                              } else {
+                                isSpecialist = false;
+                              }
+                            });
+                          },
+                          isSpecialist: isSpecialist,
+                        ),
                       ),
                       const SizedBox(height: 20),
 

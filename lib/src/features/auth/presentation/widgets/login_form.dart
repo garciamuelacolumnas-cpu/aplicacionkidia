@@ -8,7 +8,10 @@ import '../providers/auth_provider.dart';
 import 'custom_text_field.dart';
 
 class LoginForm extends StatefulWidget {
-  const LoginForm({super.key});
+  final bool isSpecialist;
+  final VoidCallback onSpecialistTap;
+  const LoginForm(
+      {super.key, required this.isSpecialist, required this.onSpecialistTap});
 
   @override
   _LoginFormState createState() => _LoginFormState();
@@ -50,7 +53,6 @@ class _LoginFormState extends State<LoginForm> {
       return;
     }
 
-    // --- resto de tu lógica antigua (magic link) ---
     if (email != confirm) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Los correos electrónicos no coinciden')),
@@ -59,9 +61,19 @@ class _LoginFormState extends State<LoginForm> {
     }
 
     try {
-      await authProvider.signIn(email);
+      if (widget.isSpecialist) {
+        await authProvider.signIn(email, isSpecialist: widget.isSpecialist);
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text(
+                'Revisa tu correo para iniciar sesión como especialista')));
+        return;
+      }
+      await authProvider.signIn(email, isSpecialist: widget.isSpecialist);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('¡Revisa tu correo para iniciar sesión!')),
+        SnackBar(
+            content: Text(widget.isSpecialist
+                ? 'Revisa tu correo para iniciar sesión como especialista'
+                : 'Revisa tu correo para iniciar sesión')),
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -99,7 +111,9 @@ class _LoginFormState extends State<LoginForm> {
           const SizedBox(height: 20),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Palette.primaryColor,
+              backgroundColor: widget.isSpecialist
+                  ? const Color(0xFF2E7D32)
+                  : const Color(0xFF0D47A1),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -121,15 +135,9 @@ class _LoginFormState extends State<LoginForm> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               GestureDetector(
-                onTap: () {
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const SpecialistHomePage()),
-                  );
-                },
+                onTap: widget.onSpecialistTap,
                 child: Text(
-                  '¿Eres Especialista?',
+                  widget.isSpecialist ? '¿Eres tutor?' : '¿Eres Especialista?',
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       color: Colors.black,
                       decoration: TextDecoration.underline),
