@@ -92,7 +92,7 @@ class _EducationalPageState extends State<EducationalPage>
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _soundEnabled = prefs.getBool(_kEnabledKey) ?? true;
-      _traceChoice = prefs.getInt(_kTracePencilKey) ?? 0;
+      _traceChoice = prefs.getInt(_kTracePencilKey) ?? 4;
     });
   }
 
@@ -457,12 +457,13 @@ class _EducationalPageState extends State<EducationalPage>
             physics: const NeverScrollableScrollPhysics(),
             itemCount: letterImagePaths.length,
             itemBuilder: (context, index) {
-              return Center(
+              return SingleChildScrollView(
                 child: Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       _buildInstructions(),
                       const SizedBox(height: 15),

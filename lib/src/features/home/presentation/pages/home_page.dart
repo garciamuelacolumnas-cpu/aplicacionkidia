@@ -257,40 +257,42 @@ class _HomePageState extends State<PatientHomePage> {
                 ),
               ),
             )
-          : Center(
-              child: Column(
-                children: [
-                  const SizedBox(height: 20),
-                  Text(
-                    '¡Hola! $avatarName',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+          : SingleChildScrollView(
+              child: Center(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      Text(
+                        '¡Hola! $avatarName',
+                        style: Theme.of(context).textTheme.headlineMedium,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        '¡Vamos a practicar!',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 20),
+                      ...opportunityAreas.map((area) {
+                        return Column(
+                          children: [
+                            CategoryButton(
+                              imagePath: _locationImagePath(area),
+                              text: area,
+                              onPressed: () {
+                                _navigateToCategory(area);
+                              },
+                            ),
+                            const SizedBox(
+                              height: 10,
+                            )
+                          ],
+                        );
+                      }).toList(),
+                    ],
                   ),
-                  Text(
-                    '¡Vamos a practicar!',
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 20),
-                  ...opportunityAreas.map((area) {
-                    return Column(
-                      children: [
-                        CategoryButton(
-                          imagePath: _locationImagePath(area),
-                          text: area,
-                          onPressed: () {
-                            _navigateToCategory(area);
-                          },
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        )
-                      ],
-                    );
-                  }).toList(),
-                ],
-              ),
-            ),
+                ),
+          ),
     );
   }
 }

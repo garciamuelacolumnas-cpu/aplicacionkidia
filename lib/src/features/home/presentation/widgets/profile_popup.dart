@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:kidia/src/features/auth/presentation/pages/login_page.dart';
 import 'package:kidia/src/features/home/data/qr_generator_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -127,7 +128,28 @@ class _ProfilePopupState extends State<ProfilePopup> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
+              GestureDetector(
+                onTap: () async {
+                  const url = 'https://elcalvin14.github.io/delet.account.kidia.github.io/';
+                  if (await canLaunchUrl(Uri.parse(url))) {
+                    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('No se pudo abrir el enlace')),
+                    );
+                  }
+                },
+                child: const Text(
+                  '¿Quieres eliminar tu cuenta?',
+                  style: TextStyle(
+                    color: Colors.redAccent,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
               Text("👨‍🏫 Tutor: ${widget.tutorName} ${widget.tutorLastName}",
                   style: const TextStyle(fontSize: 16)),
               Padding(

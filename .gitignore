@@ -2,11 +2,11 @@
 # Flutter / Dart / Pub
 # ------------------------------
 .dart_tool/
+.pub-cache/
+.pub/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
-.pub/
-.pub-cache/
 build/
 **/doc/api/
 
@@ -32,6 +32,7 @@ ios/Flutter/.last_build_id
 ios/Runner.xcworkspace/
 ios/Runner/GeneratedPluginRegistrant.*
 ios/Flutter/ephemeral/
+ios/DerivedData/
 
 # Xcode
 *.xcworkspace

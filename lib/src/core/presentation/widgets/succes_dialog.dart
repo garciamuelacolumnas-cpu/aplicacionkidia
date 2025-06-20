@@ -106,7 +106,7 @@ class _SuccessDialogState extends State<SuccessDialog> {
   Future<void> _loadPrefsAndPlay() async {
     final prefs = await SharedPreferences.getInstance();
     _soundEnabled = prefs.getBool(_kEnabledKey) ?? true;
-    _soundSuccessChoice = prefs.getInt(_kSuccessKey) ?? 0;
+    _soundSuccessChoice = prefs.getInt(_kSuccessKey) ?? 2;
 
     if (_soundEnabled && widget.success) {
       final path = _successSounds[_soundSuccessChoice];

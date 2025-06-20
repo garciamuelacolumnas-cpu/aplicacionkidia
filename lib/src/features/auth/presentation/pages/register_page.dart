@@ -17,11 +17,16 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+    // ignore: prefer_const_constructors
     return Scaffold(
-      body: Container(
-        color: Palette.primaryColor,
-        child: const Center(
-          child: RegisterForm(),
+      resizeToAvoidBottomInset: true,
+      backgroundColor: Palette.primaryColor,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          physics: ClampingScrollPhysics(),
+          child: Center(
+            child: RegisterForm(),
+          ),
         ),
       ),
     );

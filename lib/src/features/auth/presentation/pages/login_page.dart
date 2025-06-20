@@ -137,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
 
                       // BOTÓN “CONTINUAR CON GOOGLE”
                       // (puedes usar ElevatedButton, OutlinedButton, etc.)
-                      OutlinedButton.icon(
+                      /*OutlinedButton.icon(
                         onPressed: _handleGoogleSignIn,
                         icon: Image.asset(
                           // Asegúrate de tener este ícono en tu carpeta 'assets/images'
@@ -162,6 +162,7 @@ class _LoginPageState extends State<LoginPage> {
                               vertical: 12, horizontal: 20),
                         ),
                       ),
+                      */
                     ],
                   ),
                 ),

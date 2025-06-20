@@ -408,54 +408,52 @@ class _RegisterFormState extends State<RegisterForm> {
         const SizedBox(height: 10),
         Expanded(
           child: _buildPageContainer(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  CustomTextField(
-                    labelText: 'Nombre(s) del tutor',
-                    hintText: '(Luis Jeronimo)',
-                    controller: nombreTutorController,
-                  ),
-                  CustomTextField(
-                    labelText: 'Apellidos del tutor',
-                    hintText: '(Loera Moreno)',
-                    controller: apellidosTutorController,
-                  ),
-                  CustomTextField(
-                    labelText: 'Nombre(s) del paciente',
-                    hintText: '(Victor Eduardo)',
-                    controller: nombrePacienteController,
-                  ),
-                  CustomTextField(
-                    labelText: 'Apellidos del paciente',
-                    hintText: '(Acosta Villalon)',
-                    controller: apellidoPacienteController,
-                  ),
-                  const SizedBox(height: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Palette.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 80, vertical: 15),
+            child: Column(
+              children: [
+                CustomTextField(
+                  labelText: 'Nombre(s) del tutor',
+                  hintText: '(Luis Jeronimo)',
+                  controller: nombreTutorController,
+                ),
+                CustomTextField(
+                  labelText: 'Apellidos del tutor',
+                  hintText: '(Loera Moreno)',
+                  controller: apellidosTutorController,
+                ),
+                CustomTextField(
+                  labelText: 'Nombre(s) del paciente',
+                  hintText: '(Victor Eduardo)',
+                  controller: nombrePacienteController,
+                ),
+                CustomTextField(
+                  labelText: 'Apellidos del paciente',
+                  hintText: '(Acosta Villalon)',
+                  controller: apellidoPacienteController,
+                ),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Palette.primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    onPressed: () {
-                      if (_validateFirstPage()) {
-                        _nextPage();
-                      }
-                    },
-                    child: Text(
-                      'Siguiente',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                    ),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 80, vertical: 15),
                   ),
-                ],
-              ),
+                  onPressed: () {
+                    if (_validateFirstPage()) {
+                      _nextPage();
+                    }
+                  },
+                  child: Text(
+                    'Siguiente',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -481,100 +479,98 @@ class _RegisterFormState extends State<RegisterForm> {
         ),
         const SizedBox(height: 10),
         Expanded(
-          child: SingleChildScrollView(
-            child: _buildPageContainer(
-              child: Column(
-                children: [
-                  CustomTextField(
-                    labelText: 'Nombre de Usuario',
-                    hintText: '(jeronimo1@gmail.com)',
-                    controller: nombreUsuarioController,
-                    keyboardType: TextInputType.emailAddress,
-                  ),
-                  PasswordField(
-                    labelText: 'Contraseña',
-                    controller: passwordController,
-                  ),
-                  PasswordField(
-                    labelText: 'Confirmar Contraseña',
-                    controller: confirmPasswordController,
-                  ),
-                  Row(
-                    children: [
-                      Checkbox(
-                        value: _termsAccepted,
-                        activeColor: Palette.primaryColor,
-                        onChanged: (value) {
-                          setState(() {
-                            _termsAccepted = value ?? false;
-                          });
-                        },
-                      ),
-                      Expanded(
-                        child: RichText(
-                          text: TextSpan(
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyMedium
-                                ?.copyWith(color: Colors.black),
-                            children: [
-                              const TextSpan(text: 'Acepto '),
-                              TextSpan(
-                                  text: 'Términos ',
-                                  style: const TextStyle(
-                                    color: Palette.primaryColor,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                  recognizer: _termsRecognizer),
-                              const TextSpan(text: 'y '),
-                              TextSpan(
-                                  text: 'Condiciones de Servicio',
-                                  style: const TextStyle(
-                                    color: Palette.primaryColor,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                  recognizer: _conditionsRecognizer),
-                            ],
-                          ),
+          child: _buildPageContainer(
+            child: Column(
+              children: [
+                CustomTextField(
+                  labelText: 'Nombre de Usuario',
+                  hintText: '(jeronimo1@gmail.com)',
+                  controller: nombreUsuarioController,
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                PasswordField(
+                  labelText: 'Contraseña',
+                  controller: passwordController,
+                ),
+                PasswordField(
+                  labelText: 'Confirmar Contraseña',
+                  controller: confirmPasswordController,
+                ),
+                Row(
+                  children: [
+                    Checkbox(
+                      value: _termsAccepted,
+                      activeColor: Palette.primaryColor,
+                      onChanged: (value) {
+                        setState(() {
+                          _termsAccepted = value ?? false;
+                        });
+                      },
+                    ),
+                    Expanded(
+                      child: RichText(
+                        text: TextSpan(
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodyMedium
+                              ?.copyWith(color: Colors.black),
+                          children: [
+                            const TextSpan(text: 'Acepto '),
+                            TextSpan(
+                                text: 'Términos ',
+                                style: const TextStyle(
+                                  color: Palette.primaryColor,
+                                  decoration: TextDecoration.underline,
+                                ),
+                                recognizer: _termsRecognizer),
+                            const TextSpan(text: 'y '),
+                            TextSpan(
+                                text: 'Condiciones de Servicio',
+                                style: const TextStyle(
+                                  color: Palette.primaryColor,
+                                  decoration: TextDecoration.underline,
+                                ),
+                                recognizer: _conditionsRecognizer),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Palette.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 80, vertical: 15),
                     ),
-                    onPressed: () {
-                      if (_validateSecondPage()) {
-                        _nextPage();
-                      }
-                    },
-                    child: Text(
-                      'Siguiente',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Palette.primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 80, vertical: 15),
                   ),
-                  const SizedBox(height: 5),
-                  GestureDetector(
-                    onTap: _previousPage,
-                    child: Text(
-                      'Volver',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: Palette.primaryColor,
-                          ),
-                    ),
+                  onPressed: () {
+                    if (_validateSecondPage()) {
+                      _nextPage();
+                    }
+                  },
+                  child: Text(
+                    'Siguiente',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 5),
+                GestureDetector(
+                  onTap: _previousPage,
+                  child: Text(
+                    'Volver',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: Palette.primaryColor,
+                        ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -602,112 +598,110 @@ class _RegisterFormState extends State<RegisterForm> {
               ?.copyWith(color: Colors.white),
         ),
         Expanded(
-          child: SingleChildScrollView(
-            child: _buildPageContainer(
-              child: Column(
-                children: [
-                  GestureDetector(
-                    onTap: _pickImage,
-                    child: ProfileImagePicker(
-                      imageFile: _profileImage,
-                    ),
+          child: _buildPageContainer(
+            child: Column(
+              children: [
+                GestureDetector(
+                  onTap: _pickImage,
+                  child: ProfileImagePicker(
+                    imageFile: _profileImage,
                   ),
-                  const SizedBox(height: 15),
-                  GestureDetector(
-                    onTap: _pickImage,
-                    child: Text(
-                      'Subir foto',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleSmall
-                          ?.copyWith(color: Palette.primaryColor),
-                    ),
-                  ),
-                  const SizedBox(height: 15),
-                  GestureDetector(
-                    onTap: _showDatePicker,
-                    child: AbsorbPointer(
-                      child: CustomDateField(
-                        labelText: 'Fecha de Nacimiento',
-                        hintText: 'Seleccione la fecha',
-                        controller: fechaNacimientoController,
-                        onTap: _selectFechaNacimiento,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    'Áreas de oportunidad',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(color: Colors.black),
-                  ),
-                  Text(
-                    'Selecciona',
+                ),
+                const SizedBox(height: 15),
+                GestureDetector(
+                  onTap: _pickImage,
+                  child: Text(
+                    'Subir foto',
                     style: Theme.of(context)
                         .textTheme
                         .titleSmall
-                        ?.copyWith(color: Colors.black),
+                        ?.copyWith(color: Palette.primaryColor),
                   ),
-                  const SizedBox(height: 5),
-                  AreaCheckboxList(
-                    areas: areas,
-                    selectedAreas: selectedAreas,
-                    onChanged: (area, value) {
-                      setState(() {
-                        selectedAreas[area] = value;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 10),
-                  CustomDropdownField(
-                    labelText: 'Nivel de autismo diagnosticado',
-                    hintText: 'Seleccione una opción',
-                    controller: nivelAutismoController,
-                    items: const ['Grado 1', 'Grado 2', 'Grado 3'],
-                    onChanged: (value) {
-                      setState(() {
-                        nivelAutismoController.text = value!;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 10),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Palette.primaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 80, vertical: 15),
+                ),
+                const SizedBox(height: 15),
+                GestureDetector(
+                  onTap: _showDatePicker,
+                  child: AbsorbPointer(
+                    child: CustomDateField(
+                      labelText: 'Fecha de Nacimiento',
+                      hintText: 'Seleccione la fecha',
+                      controller: fechaNacimientoController,
+                      onTap: _selectFechaNacimiento,
                     ),
-                    onPressed: () {
-                      if (_validateThirdPage()) {
-                        _nextPage();
-                      }
-                    },
+                  ),
+                ),
+                Text(
+                  'Áreas de oportunidad',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(color: Colors.black),
+                ),
+                Text(
+                  'Selecciona',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleSmall
+                      ?.copyWith(color: Colors.black),
+                ),
+                const SizedBox(height: 5),
+                AreaCheckboxList(
+                  areas: areas,
+                  selectedAreas: selectedAreas,
+                  onChanged: (area, value) {
+                    setState(() {
+                      selectedAreas[area] = value;
+                    });
+                  },
+                ),
+                const SizedBox(height: 10),
+                CustomDropdownField(
+                  labelText: 'Nivel de autismo diagnosticado',
+                  hintText: 'Seleccione una opción',
+                  controller: nivelAutismoController,
+                  items: const ['Grado 1', 'Grado 2', 'Grado 3'],
+                  onChanged: (value) {
+                    setState(() {
+                      nivelAutismoController.text = value!;
+                    });
+                  },
+                ),
+                const SizedBox(height: 10),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Palette.primaryColor,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 80, vertical: 15),
+                  ),
+                  onPressed: () {
+                    if (_validateThirdPage()) {
+                      _nextPage();
+                    }
+                  },
+                  child: Text(
+                    'Siguiente',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Center(
+                  child: GestureDetector(
+                    onTap: _previousPage,
                     child: Text(
-                      'Siguiente',
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                      'Volver',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            color: Palette.primaryColor,
                           ),
                     ),
                   ),
-                  const SizedBox(height: 5),
-                  Center(
-                    child: GestureDetector(
-                      onTap: _previousPage,
-                      child: Text(
-                        'Volver',
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                              color: Palette.primaryColor,
-                            ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -738,117 +732,115 @@ class _RegisterFormState extends State<RegisterForm> {
               ?.copyWith(color: Colors.white),
         ),
         Expanded(
-          child: SingleChildScrollView(
-            child: _buildPageContainer(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // Texto de introducción
-                  Text(
-                    'Descríbenos con mayor detalle las áreas de oportunidad seleccionadas con el fin de personalizar las actividades recomendadas en la aplicación móvil.',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(color: Colors.black),
-                  ),
-                  const SizedBox(height: 10),
-                  SizedBox(
-                    height: 445,
-                    child: PageView.builder(
-                      controller: _fourthPageController,
-                      itemCount: numberOfPages,
-                      onPageChanged: (index) {
-                        setState(() {
-                          _fourthPageCurrentIndex = index;
-                        });
-                      },
-                      itemBuilder: (context, index) {
-                        return Column(
-                          children: [
-                            for (String area in areaChunks[index])
-                              AreaDetailField(
-                                areaName: area,
-                                controller: areaDetailControllers[area]!,
-                              ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  // Mostrar los puntos solo si hay más de una página
-                  if (numberOfPages > 1)
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(numberOfPages, (index) {
-                        return Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: _fourthPageCurrentIndex == index
-                                ? Colors.blue
-                                : Colors.grey,
-                            shape: BoxShape.circle,
-                          ),
-                        );
-                      }),
-                    ),
-                  const SizedBox(height: 10),
-                  // Botón de navegación o "Guardar"
-                  if (_fourthPageCurrentIndex < numberOfPages - 1)
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        shape: const CircleBorder(),
-                        padding: const EdgeInsets.all(20),
-                        backgroundColor: Palette.primaryColor,
-                      ),
-                      onPressed: () {
-                        _fourthPageController.nextPage(
-                          duration: const Duration(milliseconds: 500),
-                          curve: Curves.easeInOut,
-                        );
-                      },
-                      child:
-                          const Icon(Icons.arrow_forward, color: Colors.white),
-                    )
-                  else
-                    // En la última página, mostrar el botón "Guardar"
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Palette.primaryColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 80, vertical: 15),
-                      ),
-                      onPressed: _isLoading ? null : _saveProfile,
-                      child: _isLoading
-                          ? const CircularProgressIndicator()
-                          : Text(
-                              'Guardar',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+          child: _buildPageContainer(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Texto de introducción
+                Text(
+                  'Descríbenos con mayor detalle las áreas de oportunidad seleccionadas con el fin de personalizar las actividades recomendadas en la aplicación móvil.',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(color: Colors.black),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: 445,
+                  child: PageView.builder(
+                    controller: _fourthPageController,
+                    itemCount: numberOfPages,
+                    onPageChanged: (index) {
+                      setState(() {
+                        _fourthPageCurrentIndex = index;
+                      });
+                    },
+                    itemBuilder: (context, index) {
+                      return Column(
+                        children: [
+                          for (String area in areaChunks[index])
+                            AreaDetailField(
+                              areaName: area,
+                              controller: areaDetailControllers[area]!,
                             ),
-                    ),
-                  const SizedBox(height: 5),
-                  GestureDetector(
-                    onTap: _previousPage,
-                    child: Text(
-                      'Volver',
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: Palette.primaryColor,
-                          ),
-                    ),
+                        ],
+                      );
+                    },
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 10),
+                // Mostrar los puntos solo si hay más de una página
+                if (numberOfPages > 1)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(numberOfPages, (index) {
+                      return Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: _fourthPageCurrentIndex == index
+                              ? Colors.blue
+                              : Colors.grey,
+                          shape: BoxShape.circle,
+                        ),
+                      );
+                    }),
+                  ),
+                const SizedBox(height: 10),
+                // Botón de navegación o "Guardar"
+                if (_fourthPageCurrentIndex < numberOfPages - 1)
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: const CircleBorder(),
+                      padding: const EdgeInsets.all(20),
+                      backgroundColor: Palette.primaryColor,
+                    ),
+                    onPressed: () {
+                      _fourthPageController.nextPage(
+                        duration: const Duration(milliseconds: 500),
+                        curve: Curves.easeInOut,
+                      );
+                    },
+                    child:
+                        const Icon(Icons.arrow_forward, color: Colors.white),
+                  )
+                else
+                  // En la última página, mostrar el botón "Guardar"
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Palette.primaryColor,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 80, vertical: 15),
+                    ),
+                    onPressed: _isLoading ? null : _saveProfile,
+                    child: _isLoading
+                        ? const CircularProgressIndicator()
+                        : Text(
+                            'Guardar',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                  ),
+                const SizedBox(height: 5),
+                GestureDetector(
+                  onTap: _previousPage,
+                  child: Text(
+                    'Volver',
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: Palette.primaryColor,
+                        ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
