@@ -1,5 +1,6 @@
 // lib/src/features/home/presentation/widgets/category_button.dart
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/constants/palette.dart';
 
@@ -17,6 +18,29 @@ class CategoryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String _text(String category) {
+      switch (category) {
+        case 'Educacional':
+          return 'area_educational'.tr();
+        case 'Autonomía':
+          return 'area_autonomy'.tr();
+        case 'Emociones':
+          return 'area_emotions'.tr();
+        case 'Lenguaje':
+          return 'area_language'.tr();
+        case 'Sensorial':
+          return 'area_sensory'.tr();
+        case 'Conducta':
+          return 'area_conduct'.tr();
+        case 'Comprensión':
+          return 'area_comprehension'.tr();
+        case 'Comunicación':
+          return 'area_communication'.tr();
+        default:
+          return ' ';
+      }
+    }
+
     return Stack(
       children: [
         OutlinedButton(
@@ -40,7 +64,7 @@ class CategoryButton extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                text,
+                _text(text),
                 style: Theme.of(context)
                     .textTheme
                     .headlineSmall

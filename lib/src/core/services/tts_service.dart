@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 class TtsService {
@@ -5,7 +6,7 @@ class TtsService {
 
   TtsService() {
     // configuración inicial (idioma, pitch, velocidad…)
-    _tts.setLanguage("es-ES");
+    _tts.setLanguage("tts_language".tr());
     _tts.setPitch(1.0);
     _tts.setSpeechRate(0.9);
   }

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kidia/injection_container.dart';
@@ -67,18 +68,18 @@ class _AutonomiaPageState extends State<AutonomiaPage>
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                "Para un mejor ángulo, gire el dispositivo horizontalmente.",
-                style: TextStyle(fontSize: 16),
+              Text(
+                "better_angle".tr(),
+                style: const TextStyle(fontSize: 16),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 10),
               const Icon(Icons.screen_rotation,
                   size: 40, color: Palette.primaryColor),
               const SizedBox(height: 20),
-              const Text(
-                "Asegúrese de incluir todos los objetos útiles en el marco de la foto.",
-                style: TextStyle(fontSize: 14),
+              Text(
+                "include_all_objects".tr(),
+                style: const TextStyle(fontSize: 14),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 20),
@@ -90,8 +91,8 @@ class _AutonomiaPageState extends State<AutonomiaPage>
                   ),
                   backgroundColor: Palette.primaryColor,
                 ),
-                child: const Text("Continuar",
-                    style: TextStyle(color: Colors.white)),
+                child: Text("continue".tr(),
+                    style: const TextStyle(color: Colors.white)),
               ),
             ],
           ),
@@ -130,14 +131,14 @@ class _AutonomiaPageState extends State<AutonomiaPage>
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [
+              boxShadow: const [
                 BoxShadow(
                     color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
               ],
             ),
-            child: const Text(
-              "Toma una foto del espacio donde el paciente realizará la actividad. Incluye todos los objetos útiles dentro del marco:",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            child: Text(
+              "take_activity_photo_instruction".tr(),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
           ),
@@ -181,7 +182,7 @@ class _AutonomiaPageState extends State<AutonomiaPage>
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          "Toca para tomar la foto",
+                          "tap_to_take_photo".tr(),
                           style: TextStyle(
                             color: Palette.primaryColor.withOpacity(0.8),
                             fontSize: 16,
@@ -236,10 +237,10 @@ class _AutonomiaPageState extends State<AutonomiaPage>
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
-                    "Powered by OpenAI",
-                    style: TextStyle(
-                      color: Colors.white,
+                  Text(
+                    "powered_by_openai".tr(),
+                    style: const TextStyle(
+                      color: Colors.black,
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                     ),
@@ -293,9 +294,9 @@ class _AutonomiaPageState extends State<AutonomiaPage>
                     color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
               ],
             ),
-            child: const Text(
-              "Describe el ambiente donde el paciente realizará la actividad. Sé lo más detallado posible:",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            child: Text(
+              "describe_environment_instruction".tr(),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
           ),
@@ -305,7 +306,7 @@ class _AutonomiaPageState extends State<AutonomiaPage>
             focusNode: descriptionFocusNode,
             maxLines: 5,
             decoration: InputDecoration(
-              hintText: "Describe el ambiente...",
+              hintText: "describe_environment_hint".tr(),
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
@@ -329,7 +330,7 @@ class _AutonomiaPageState extends State<AutonomiaPage>
               _generateTherapyFromDescription();
             },
             icon: const Icon(Icons.send, color: Colors.white),
-            label: const Text("Enviar Descripción"),
+            label: Text("send_description".tr()),
             style: ElevatedButton.styleFrom(
               backgroundColor: Palette.primaryColor,
               foregroundColor: Colors.white,
@@ -381,19 +382,19 @@ class _AutonomiaPageState extends State<AutonomiaPage>
           ),
         ),
         centerTitle: true,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.auto_awesome,
               color: Colors.white,
               size: 24,
             ),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text(
-              'Autonomía IA',
-              style: TextStyle(
+              'autonomy_ia'.tr(),
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,

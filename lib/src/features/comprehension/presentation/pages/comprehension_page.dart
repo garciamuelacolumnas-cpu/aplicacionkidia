@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
@@ -143,19 +144,19 @@ class _ComprehensionPageState extends State<ComprehensionPage> {
       appBar: AppBar(
         backgroundColor: Palette.primaryColor,
         elevation: 0,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.auto_awesome,
               color: Colors.white,
               size: 24,
             ),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text(
-              'Comprensión IA',
-              style: TextStyle(
+              'comprehension_ai'.tr(),
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -215,21 +216,19 @@ class _ComprehensionPageState extends State<ComprehensionPage> {
                         ],
                       ),
                       child: Column(
-                        children: const [
+                        children: [
                           Text(
-                            'INSTRUCCIONES',
-                            style: TextStyle(
+                            'instructions_comprehension_title'.tr(),
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
                             ),
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
-                            '1. Observa atentamente la imagen.\n'
-                            '2. Lee la pregunta que aparece abajo.\n'
-                            '3. Selecciona la opción que mejor describe lo que sucede.',
+                            'instructions_comprehension_body'.tr(),
                             textAlign: TextAlign.center,
-                            style: TextStyle(
+                            style: const TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.w500),
                           ),
                         ],
@@ -312,9 +311,9 @@ class _ComprehensionPageState extends State<ComprehensionPage> {
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Text(
-                                      "Creada por OpenAI",
-                                      style: TextStyle(
+                                    Text(
+                                      "powered_by_openai".tr(),
+                                      style: const TextStyle(
                                         color: Colors.white70,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
@@ -344,13 +343,13 @@ class _ComprehensionPageState extends State<ComprehensionPage> {
                                     ],
                                   ),
                                   child: Row(
-                                    children: const [
-                                      Icon(Icons.auto_awesome,
+                                    children: [
+                                      const Icon(Icons.auto_awesome,
                                           size: 14, color: Colors.white),
-                                      SizedBox(width: 6),
+                                      const SizedBox(width: 6),
                                       Text(
-                                        'Potenciado por DALL·E',
-                                        style: TextStyle(
+                                        'dalle_powered'.tr(),
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,

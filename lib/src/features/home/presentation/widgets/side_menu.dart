@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/features/home/presentation/pages/app_info_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/areas_of_opportunity_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/report_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/settings_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/who_we_are_page.dart';
 import '../../../../core/constants/palette.dart';
 
 class SideMenu extends StatelessWidget {
@@ -35,19 +37,19 @@ class SideMenu extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.home),
-            title: const Text('Inicio'),
+            title: Text('home'.tr()),
             onTap: () {
               Navigator.pop(context);
             },
           ),
           ListTile(
             leading: const Icon(Icons.bar_chart),
-            title: const Text('Avance/Historico'),
+            title: Text('progress_history'.tr()),
             onTap: () {},
           ),
           ListTile(
             leading: const Icon(Icons.report),
-            title: const Text('Informe/Reportes'),
+            title: Text('reports'.tr()),
             onTap: () {
               Navigator.push(
                 context,
@@ -57,7 +59,7 @@ class SideMenu extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.emoji_objects),
-            title: const Text('Áreas de oportunidad'),
+            title: Text('opportunity_areas'.tr()),
             onTap: () {
               Navigator.push(
                 context,
@@ -67,8 +69,18 @@ class SideMenu extends StatelessWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.people),
+            title: Text("who_we_are".tr()),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const WhoWeArePage()),
+              );
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.settings),
-            title: const Text('Configuración'),
+            title: Text('settings'.tr()),
             onTap: () {
               Navigator.push(
                 context,
@@ -78,7 +90,7 @@ class SideMenu extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.info),
-            title: const Text('Información de la App'),
+            title: Text('app_info'.tr()),
             onTap: () {
               Navigator.push(
                 context,

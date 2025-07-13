@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -44,16 +45,16 @@ class _ProfilePopupState extends State<ProfilePopup> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Confirmar cierre de sesión'),
-          content: const Text('¿Estás seguro de que deseas cerrar sesión?'),
+          title: Text('confirm_logout_title'.tr()),
+          content: Text('confirm_logout_content'.tr()),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancelar'),
+              child: Text('cancel'.tr()),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Cerrar Sesión'),
+              child: Text('logout'.tr()),
             ),
           ],
         );
@@ -131,30 +132,33 @@ class _ProfilePopupState extends State<ProfilePopup> {
               const SizedBox(height: 8),
               GestureDetector(
                 onTap: () async {
-                  const url = 'https://elcalvin14.github.io/delet.account.kidia.github.io/';
+                  const url =
+                      'https://elcalvin14.github.io/delet.account.kidia.github.io/';
                   if (await canLaunchUrl(Uri.parse(url))) {
-                    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+                    await launchUrl(Uri.parse(url),
+                        mode: LaunchMode.externalApplication);
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('No se pudo abrir el enlace')),
+                      SnackBar(content: Text('snackbar_link_error'.tr())),
                     );
                   }
                 },
-                child: const Text(
-                  '¿Quieres eliminar tu cuenta?',
-                  style: TextStyle(
-                    color: Colors.redAccent,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16
-                  ),
+                child: Text(
+                  'confirm_delete_account'.tr(),
+                  style: const TextStyle(
+                      color: Colors.redAccent,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16),
                 ),
               ),
               const SizedBox(height: 14),
-              Text("👨‍🏫 Tutor: ${widget.tutorName} ${widget.tutorLastName}",
+              Text(
+                  "👨‍🏫 ${'tutor_label'.tr()} ${widget.tutorName} ${widget.tutorLastName}",
                   style: const TextStyle(fontSize: 16)),
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text("🎂 Edad del paciente: ${widget.age} años",
+                child: Text(
+                    "🎂 ${'patient_age_label'.tr()} ${widget.age} ${'years_label'.tr()}",
                     style: const TextStyle(fontSize: 16)),
               ),
               const SizedBox(height: 20),
@@ -172,7 +176,7 @@ class _ProfilePopupState extends State<ProfilePopup> {
                     const Icon(Icons.qr_code, color: Colors.blueAccent),
                     const SizedBox(width: 8),
                     Text(
-                      _showQr ? "Ocultar código QR" : "Mostrar código QR",
+                      _showQr ? "toggle_qr_hide".tr() : "toggle_qr_show".tr(),
                       style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.blueAccent),
@@ -207,11 +211,11 @@ class _ProfilePopupState extends State<ProfilePopup> {
                         children: [
                           QRGeneratorService.generateQRCode(widget.uid, 180),
                           const SizedBox(height: 10),
-                          const Text(
-                            "Escanea este código para que tu especialista pueda reconocerte.",
+                          Text(
+                            "qr_scan_instruction".tr(),
                             textAlign: TextAlign.center,
-                            style:
-                                TextStyle(fontSize: 13, color: Colors.black54),
+                            style: const TextStyle(
+                                fontSize: 13, color: Colors.black54),
                           ),
                         ],
                       ),
@@ -227,7 +231,7 @@ class _ProfilePopupState extends State<ProfilePopup> {
               ElevatedButton.icon(
                 onPressed: () => _confirmSignOut(context),
                 icon: const Icon(Icons.logout, color: Colors.white),
-                label: const Text("Cerrar Sesión"),
+                label: Text("logout".tr()),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blueAccent,
                   foregroundColor: Colors.white,

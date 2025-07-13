@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/core/constants/palette.dart';
 
@@ -8,7 +9,7 @@ class AreasOfOpportunityPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Áreas de Oportunidad"),
+        title: Text("page_title".tr()),
         centerTitle: true,
         backgroundColor: Palette.primaryColor,
       ),
@@ -24,45 +25,39 @@ class AreasOfOpportunityPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             _buildAreaCard(
-              title: "Educacional",
+              title: "Educational.title".tr(),
               imagePath: "assets/images/academic_logo.png",
-              description:
-                  "En KID-IA, el área educacional está diseñada para que los usuarios desarrollen habilidades fundamentales en el ámbito académico. En colaboración con el tutor, las actividades se adaptan a las necesidades individuales del usuario. Por ejemplo, se pueden desarrollar habilidades como:\n\n• Escritura de vocales y palabras\n• Trazado de números\n• Mejora de la redacción y comprensión lectora\n\nEsto permitirá a los usuarios avanzar a su propio ritmo y desarrollar una base sólida para futuros aprendizajes.",
+              description: "Educational.description".tr(),
             ),
             const SizedBox(height: 16),
             _buildAreaCard(
-              title: "Lenguaje",
+              title: "Language.title".tr(),
               imagePath: "assets/images/languaje_logo.png",
-              description:
-                  "En KID-IA, el área de lenguaje está diseñada para que los usuarios desarrollen habilidades fundamentales en el ámbito del lenguaje. En colaboración con el tutor, las actividades se adaptan a las necesidades individuales del usuario. Por ejemplo, se pueden comenzar con trabajos de:\n\n• Pronunciación de vocales, palabras y números\n• Reconocimiento y uso de palabras cotidianas relacionadas con su ambiente\n• Desarrollo de habilidades lingüísticas básicas para mejorar la comunicación efectiva\n\nDe esta manera, los usuarios podrán consolidar su dominio del lenguaje y alcanzar una mayor confianza en su capacidad de expresión.",
+              description: "Language.description".tr(),
             ),
             const SizedBox(height: 16),
             _buildAreaCard(
-              title: "Autonomía",
+              title: "Autonomy.title".tr(),
               imagePath: "assets/images/autonomy_logo.png",
-              description:
-                  "En KID-IA, el área de autonomía está diseñada para fomentar la independencia y autonomía del usuario en su vida diaria. Dentro de este apartado, se desarrollarán actividades ocupacionales mediante la siguiente estrategia:\n\n• El usuario toma una fotografía del ambiente que lo rodea.\n• La app analiza la imagen y recomienda actividades personalizadas.\n• El objetivo es que el usuario desarrolle habilidades para realizar tareas de forma autónoma, sin depender de un tutor.\n\nEsto aumentará la confianza del usuario y su capacidad para tomar decisiones independientes.",
+              description: "Autonomy.description".tr(),
             ),
             const SizedBox(height: 16),
             _buildAreaCard(
-              title: "Emociones",
+              title: "Emotions.title".tr(),
               imagePath: "assets/images/emotion_logo.png",
-              description:
-                  "En KID-IA, el área de Emociones ayuda al niño a identificar y gestionar sus sentimientos. A través de imágenes y situaciones cotidianas, se proponen actividades para:\n\n• Nombrar emociones básicas (feliz, triste, enojado, sorprendido).\n• Reconocer expresiones faciales y tonos de voz.\n• Practicar respuestas adecuadas a cada emoción.\n\nDe este modo, el niño gana seguridad para expresar lo que siente y entender cómo se sienten los demás.",
+              description: "Emotions.description".tr(),
             ),
             const SizedBox(height: 16),
             _buildAreaCard(
-              title: "Comprensión",
+              title: "Comprehension.title".tr(),
               imagePath: "assets/images/comprehension_logo.png",
-              description:
-                  "En KID-IA, el área de Comprensión trabaja la capacidad de entender y procesar información visual y verbal. Mediante imágenes y preguntas sencillas, se enseñan:\n\n• Atención al detalle (colores, objetos, acciones).\n• Relación de lo que ve con preguntas concretas.\n• Vocabulario descriptivo básico.\n\nAsí, el niño mejora su habilidad para fijarse en detalles y responder correctamente a lo que observa.",
+              description: "Comprehension.description".tr(),
             ),
             const SizedBox(height: 16),
             _buildAreaCard(
-              title: "Comunicación",
+              title: "Communication.title".tr(),
               imagePath: "assets/images/comunication_logo.jpg",
-              description:
-                  "En KID-IA, el área de Comunicación refuerza la forma amable y efectiva de pedir y responder en situaciones cotidianas. Con diálogos interactivos, propone:\n\n• Frases cortas para solicitar objetos o ayuda (“¿Me das…?”).\n• Elección de la opción más educada según el contexto.\n• Práctica de turnos de habla y modulación de voz.\n\nEl objetivo es que el niño aprenda a expresarse con cortesía y claridad en su día a día.",
+              description: "Communication.description".tr(),
             ),
             const SizedBox(height: 16),
           ],

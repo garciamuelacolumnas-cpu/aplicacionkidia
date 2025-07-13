@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:http/http.dart' as http;
 import 'package:kidia/src/features/autonomia/domain/entities/therapy_activity.dart';
@@ -32,6 +33,7 @@ class OpenAIService {
           {
             'type': 'text',
             'text': """
+              ${'prompt'.tr()}
               Analiza detalladamente la imagen proporcionada y detecta los objetos presentes en el entorno (por ejemplo, muebles, ventanas, puertas, elementos decorativos, etc.).  
               A continuación, genera dos sugerencias de terapia ocupacional orientadas a mejorar la autonomía en pacientes con autismo, aprovechando esos objetos detectados.
 
@@ -106,6 +108,7 @@ class OpenAIService {
           {
             'role': 'user',
             'content': '''
+              ${'prompt'.tr()}
               A continuación te doy una descripción del espacio donde el paciente realizará la actividad:
                 
                 "$description"

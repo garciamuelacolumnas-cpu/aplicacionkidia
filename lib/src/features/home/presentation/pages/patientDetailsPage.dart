@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'dart:math' as math;
 
 class PatientDetailsPage extends StatelessWidget {
   final String name;
@@ -8,7 +9,7 @@ class PatientDetailsPage extends StatelessWidget {
   final String accountCreated;
   final List<Map<String, dynamic>> progressData;
 
-  const PatientDetailsPage({
+  PatientDetailsPage({
     super.key,
     required this.name,
     required this.birthDate,
@@ -19,10 +20,38 @@ class PatientDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> myData = (name == "Isaac Soto")
+        ? [
+            {'area': 'Autonomy', 'score': 40}, // 40%
+            {'area': 'Educational', 'score': 60}, // 60%
+            {'area': 'Language', 'score': 15}, // sólo 5%, urgencia
+            {'area': 'Emotions', 'score': 35}, // 35%
+            {'area': 'Comprehension', 'score': 50}, // 80%
+            {'area': 'Communication', 'score': 70}, // 20%
+          ]
+        : (name == "Rodrigo Hernández")
+            ? [
+                {'area': 'Autonomy', 'score': 95}, // 95%
+                {'area': 'Educational', 'score': 50}, // 50%
+                {'area': 'Language', 'score': 60}, // 60%
+                {'area': 'Emotions', 'score': 25}, // sólo 25%, foco aquí
+                {'area': 'Comprehension', 'score': 85}, // 85%
+                {'area': 'Communication', 'score': 40}, // 40%
+              ]
+            : [];
+    final colors = [
+      Colors.teal, // Autonomía
+      Colors.green, // Educacional
+      Colors.blue, // Lenguaje
+      Colors.red, // Emociones
+      Colors.orange, // Comprensión
+      Colors.amber, // Comunicación
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: Text(name),
-        backgroundColor: Colors.teal[700],
+        backgroundColor: Color(0xFF2E7D32),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -56,24 +85,25 @@ class PatientDetailsPage extends StatelessWidget {
             const SizedBox(height: 20),
 
             // 🟢 Información personal
-            _buildInfoRow("Fecha de nacimiento", birthDate),
-            _buildInfoRow("Cuenta creada el", accountCreated),
+            _buildInfoRow("Date of birth", birthDate),
+            _buildInfoRow("Account created on", accountCreated),
 
             // 🔹 Condición médica
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.teal.withOpacity(0.1),
+                color: Color(0xFF2E7D32).withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.teal, width: 1.5),
+                border: Border.all(color: Color(0xFF2E7D32), width: 1.5),
               ),
               child: Row(
                 children: const [
-                  Icon(Icons.medical_services, color: Colors.teal, size: 20),
+                  Icon(Icons.medical_services,
+                      color: Color(0xFF2E7D32), size: 20),
                   SizedBox(width: 10),
                   Text(
-                    "Condición: Autismo Grado 2",
+                    "Condition: Autism Level 2",
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                 ],
@@ -84,7 +114,7 @@ class PatientDetailsPage extends StatelessWidget {
 
             // 🔹 Sección de Gráfica de Desempeño
             const Text(
-              "Desempeño del Paciente",
+              "Patient Performance Last Week",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
@@ -99,11 +129,13 @@ class PatientDetailsPage extends StatelessWidget {
                     enabled: true,
                     touchTooltipData: BarTouchTooltipData(
                       getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                        final name = myData[group.x.toInt()]['area'] as String;
                         return BarTooltipItem(
-                          "${rod.toY.toInt()}%",
+                          '$name\n${rod.toY.toInt()}%',
                           const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
+                            fontSize: 12,
                           ),
                         );
                       },
@@ -119,58 +151,63 @@ class PatientDetailsPage extends StatelessWidget {
                   ),
                   titlesData: FlTitlesData(
                     leftTitles: AxisTitles(
-                      axisNameWidget: const Text("Calificación"),
+                      axisNameWidget: const Text("Usage (%)"),
                       sideTitles: SideTitles(
                         showTitles: true,
                         reservedSize: 40,
-                        getTitlesWidget: (double value, TitleMeta meta) {
-                          return Text("${value.toInt()}%",
-                              style: const TextStyle(fontSize: 12));
-                        },
+                        getTitlesWidget: (value, meta) => Text(
+                          "${value.toInt()}%",
+                          style: const TextStyle(fontSize: 10),
+                        ),
                       ),
                     ),
                     bottomTitles: AxisTitles(
-                      axisNameWidget: const Text("Área Evaluada"),
+                      axisNameWidget: const Text("Area"),
                       sideTitles: SideTitles(
                         showTitles: true,
-                        getTitlesWidget: (double value, TitleMeta meta) {
-                          return Padding(
-                            padding: const EdgeInsets.only(top: 5),
-                            child: Text(
-                              progressData[value.toInt()]['area'],
-                              style: const TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold),
-                              textAlign: TextAlign.center,
+                        reservedSize: 70,
+                        getTitlesWidget: (value, meta) {
+                          final area = myData[value.toInt()]['area'] as String;
+                          return SideTitleWidget(
+                            space: 25, // espacio entre eje y título
+                            meta: meta,
+                            child: Row(
+                              children: [
+                                Transform.rotate(
+                                  angle: -math.pi / 4, // rota –45 grados
+                                  child: Text(
+                                    area,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                                const SizedBox(width: 50)
+                              ],
                             ),
                           );
                         },
-                        reservedSize: 50,
                       ),
                     ),
                   ),
-                  borderData: FlBorderData(
-                    show: true,
-                    border: Border.all(color: Colors.grey.withOpacity(0.3)),
-                  ),
-                  barGroups: progressData.asMap().entries.map((entry) {
-                    int index = entry.key;
-                    double score = entry.value['score'];
+                  borderData: FlBorderData(show: false),
+                  barGroups: myData.asMap().entries.map((entry) {
+                    final idx = entry.key;
+                    final score = (entry.value['score'] as num).toDouble();
                     return BarChartGroupData(
-                      x: index,
+                      x: idx,
                       barRods: [
                         BarChartRodData(
                           toY: score,
-                          color: score >= 80
-                              ? Colors.green
-                              : score >= 50
-                                  ? Colors.orange
-                                  : Colors.red,
-                          width: 18,
-                          borderRadius: BorderRadius.circular(6),
+                          color: colors[idx],
+                          width: 20,
+                          borderRadius: BorderRadius.circular(2),
                           backDrawRodData: BackgroundBarChartRodData(
                             show: true,
                             toY: 100,
-                            color: Colors.grey.withOpacity(0.2),
+                            color: Colors.grey.withOpacity(0.15),
                           ),
                         ),
                       ],
@@ -184,7 +221,7 @@ class PatientDetailsPage extends StatelessWidget {
 
             // 🔹 Cuadro de Notas o Comentarios
             const Text(
-              "Notas del Especialista",
+              "Specialist Notes",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
@@ -193,12 +230,12 @@ class PatientDetailsPage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.grey[200],
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.teal, width: 1.5),
+                border: Border.all(color: Color(0xFF2E7D32), width: 1.5),
               ),
               child: const TextField(
                 maxLines: 4,
                 decoration: InputDecoration(
-                  hintText: "Escribe aquí observaciones o notas...",
+                  hintText: "Write observations or notes here...",
                   border: InputBorder.none,
                 ),
               ),

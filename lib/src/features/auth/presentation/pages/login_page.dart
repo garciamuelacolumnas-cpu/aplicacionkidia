@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/features/auth/presentation/pages/register_page.dart';
@@ -91,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                       const SizedBox(height: 15),
                       // TEXTO BIENVENIDO
                       Text(
-                        isSpecialist ? 'Especialista' : 'Bienvenido',
+                        isSpecialist ? 'specialist'.tr() : 'welcome_main'.tr(),
                         style: Theme.of(context)
                             .textTheme
                             .headlineMedium

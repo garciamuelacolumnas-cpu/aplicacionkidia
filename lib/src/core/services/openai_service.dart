@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:http/http.dart' as http;
 import 'package:kidia/src/core/utils/json_parser.dart';
 
@@ -11,8 +12,6 @@ class OpenAIService {
       {bool useGpt4 = false}) async {
     const String apiUrl = "https://api.openai.com/v1/chat/completions";
 
-    final String model = useGpt4 ? "gpt-3.5-turbo" : "gpt-4o-mini";
-
     final response = await http.post(
       Uri.parse(apiUrl),
       headers: {
@@ -20,17 +19,21 @@ class OpenAIService {
         'Authorization': 'Bearer $apiKey',
       },
       body: jsonEncode({
-        "model": model,
+        "model": "gpt-4o-mini",
         "messages": [
           {
             "role": "system",
             "content":
-                "Eres un experto en terapia ocupacional para pacientes con autismo."
+                "In this languaje ${'prompt'.tr()} now, You are an expert in occupational therapy for patients with autism."
           },
-          {"role": "user", "content": prompt}
+          {
+            "role": "user",
+            "content":
+                '${'prompt'.tr()}, Answer with the indicated languaje the following prompt: $prompt'
+          }
         ],
         "max_tokens": 500,
-        "temperature": 0.7,
+        "temperature": 0.9,
       }),
     );
 

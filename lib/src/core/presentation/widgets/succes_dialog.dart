@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -43,27 +44,27 @@ class _SuccessDialogState extends State<SuccessDialog> {
   ];
 
   final List<String> _successMessages = [
-    "¡Eso! ¡Sigue así!",
-    "¡Excelente trabajo!",
-    "¡Eres increíble!",
-    "¡Muy bien hecho!",
-    "¡Súper! ¡Lo lograste!",
-    "¡Gran esfuerzo!",
-    "¡Eres una estrella!",
-    "¡Qué bonito trabajo!",
-    "¡Tu constancia es maravillosa!",
-    "¡Wow! ¡Qué gran avance!",
+    'success_message_1'.tr(), // ¡Eso! ¡Sigue así!
+    'success_message_2'.tr(), // ¡Excelente trabajo!
+    'success_message_3'.tr(), // ¡Eres increíble!
+    'success_message_4'.tr(), // ¡Muy bien hecho!
+    'success_message_5'.tr(), // ¡Súper! ¡Lo lograste!
+    'success_message_6'.tr(), // ¡Gran esfuerzo!
+    'success_message_7'.tr(), // ¡Eres una estrella!
+    'success_message_8'.tr(), // ¡Qué bonito trabajo!
+    'success_message_9'.tr(), // ¡Tu constancia es maravillosa!
+    'success_message_10'.tr(), // ¡Wow! ¡Qué gran avance!
   ];
 
   final List<String> _failMessages = [
-    "¡No te rindas! 💪",
-    "¡Tú puedes lograrlo!",
-    "¡Sigue intentando!",
-    "¡Vas muy bien!",
-    "¡Casi lo logras!",
-    "¡Buen intento!",
-    "¡Practicar te hace mejor!",
-    "¡Lo harás mejor la próxima vez!",
+    'fail_message_1'.tr(), // ¡No te rindas! 💪
+    'fail_message_2'.tr(), // ¡Tú puedes lograrlo!
+    'fail_message_3'.tr(), // ¡Sigue intentando!
+    'fail_message_4'.tr(), // ¡Vas muy bien!
+    'fail_message_5'.tr(), // ¡Casi lo logras!
+    'fail_message_6'.tr(), // ¡Buen intento!
+    'fail_message_7'.tr(), // ¡Practicar te hace mejor!
+    'fail_message_8'.tr(), // ¡Lo harás mejor la próxima vez!
   ];
 
   final List<String> _emojisSuccess = ["🏆", "🏅", "💪", "🌟", "🎉"];
@@ -129,7 +130,8 @@ class _SuccessDialogState extends State<SuccessDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final title = widget.success ? "¡Bien hecho!" : "¡Sigue intentando!";
+    final title =
+        widget.success ? "success_title".tr() : "try_again_title".tr();
     final titleColor =
         widget.success ? Colors.green.shade800 : Colors.deepOrange;
 
@@ -204,9 +206,9 @@ class _SuccessDialogState extends State<SuccessDialog> {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10)),
                   ),
-                  child: const Text(
-                    "Continuar",
-                    style: TextStyle(
+                  child: Text(
+                    "next".tr(),
+                    style: const TextStyle(
                         fontSize: 16,
                         color: Colors.white,
                         fontFamily: "Nunito"),

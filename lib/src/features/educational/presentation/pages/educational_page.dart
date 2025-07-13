@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kidia/injection_container.dart';
@@ -333,9 +334,9 @@ class _EducationalPageState extends State<EducationalPage>
           BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
         ],
       ),
-      child: const Text(
-        "Instrucciones:\n1. Observa la imagen guía.\n2. Traza la letra con precisión.\n3. Presiona 'Terminar' para evaluar tu trazo.",
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      child: Text(
+        "instructions_ocr".tr(),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         textAlign: TextAlign.center,
       ),
     );
@@ -352,8 +353,7 @@ class _EducationalPageState extends State<EducationalPage>
             _processDrawing();
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                  content: Text('Por favor, traza la letra primero.')),
+              SnackBar(content: Text('snackbar_draw_first'.tr())),
             );
           }
         },
@@ -381,9 +381,9 @@ class _EducationalPageState extends State<EducationalPage>
                     fit: BoxFit.contain),
               ),
               const SizedBox(width: 12),
-              const Text(
-                "Terminar",
-                style: TextStyle(
+              Text(
+                "finish".tr(),
+                style: const TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
                     fontSize: 20),
@@ -418,19 +418,20 @@ class _EducationalPageState extends State<EducationalPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.auto_awesome,
               color: Colors.white,
               size: 24,
             ),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text(
-              'Educacional IA',
-              style: TextStyle(
+              'educational_ai'.tr(),
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -483,9 +484,9 @@ class _EducationalPageState extends State<EducationalPage>
                                 offset: Offset(0, 4))
                           ],
                         ),
-                        child: const Text(
-                          "¡Traza la letra con estilo!",
-                          style: TextStyle(
+                        child: Text(
+                          "trace_with_style".tr(),
+                          style: const TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.w600,
                               color: Colors.white),
@@ -507,15 +508,15 @@ class _EducationalPageState extends State<EducationalPage>
           if (_isProcessing)
             Container(
               color: Colors.black.withOpacity(0.5),
-              child: const Center(
+              child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 16),
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 16),
                     Text(
-                      'Procesando con ML Kit',
-                      style: TextStyle(
+                      'processing_mlkit'.tr(),
+                      style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
                           fontWeight: FontWeight.bold),

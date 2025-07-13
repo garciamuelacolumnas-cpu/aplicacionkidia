@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:confetti/confetti.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -101,9 +102,9 @@ class _FinalAreaCompletionDialogState extends State<FinalAreaCompletionDialog> {
                 const Icon(Icons.emoji_events_rounded,
                     size: 80, color: Colors.amber),
                 const SizedBox(height: 12),
-                const Text(
-                  "¡Área completada!",
-                  style: TextStyle(
+                Text(
+                  "area_completed_title".tr(),
+                  style: const TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     color: Colors.deepPurple,
@@ -111,9 +112,9 @@ class _FinalAreaCompletionDialogState extends State<FinalAreaCompletionDialog> {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  "¡Has terminado todas las actividades de esta área!\nEstamos muy orgullosos de ti 🎉",
-                  style: TextStyle(fontSize: 16, color: Colors.black87),
+                Text(
+                  "${"area_completed_message".tr()} 🎉",
+                  style: const TextStyle(fontSize: 16, color: Colors.black87),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),
@@ -123,7 +124,7 @@ class _FinalAreaCompletionDialogState extends State<FinalAreaCompletionDialog> {
                     widget.onContinue();
                   },
                   icon: const Icon(Icons.home, color: Colors.white),
-                  label: const Text("Volver al inicio"),
+                  label: Text("back_to_home_button".tr()),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.deepPurple,
                     foregroundColor: Colors.white,

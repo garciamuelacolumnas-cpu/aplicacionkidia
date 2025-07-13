@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:kidia/injection_container.dart';
@@ -70,10 +71,10 @@ class _LanguagePageState extends State<LanguagePage> {
 
   Future<List<String>> _generateBasicLanguageWords() async {
     final prompt = """
-      Evita estas palabras: [Jugar, Comer, Baño, Dormir, Ayuda, Agua, Amigos, Escuela].
-      Genera 7 palabras o frases (máx. 2 palabras, en español) muy básicas, ideales para pacientes con autismo de 4 a 8 años, de forma aleatoria y sin repetir.
-      Ejemplos: ["Hola", "Papá", "Gracias"].
-      Responde únicamente en JSON con un array de strings, sin texto adicional.
+      Avoid these words: [Play, Eat, Bathroom, Sleep, Help, Water, Friends, School].
+      Generate 7 very basic words or phrases (max. 2 words each), ideal for autistic patients aged 4–8, chosen at random without repetition.
+      Examples: ["Hello", "Daddy", "Thank you", all the posible words in the dictionary, choose].
+      Respond only in JSON with an array of strings, with no additional text.
     """;
     final response = await openAIService.generateTherapySuggestions(prompt);
     // Se asume que la respuesta es un array JSON.
@@ -81,7 +82,7 @@ class _LanguagePageState extends State<LanguagePage> {
   }
 
   Future<void> _speakPhrase(String phrase) async {
-    await _flutterTts.setLanguage("es-ES");
+    await _flutterTts.setLanguage("tts_language".tr());
     await _flutterTts.setPitch(1.0);
     await _flutterTts.setIosAudioCategory(
       IosTextToSpeechAudioCategory.playback,
@@ -137,7 +138,7 @@ class _LanguagePageState extends State<LanguagePage> {
         },
         listenFor: const Duration(seconds: 10),
         pauseFor: const Duration(seconds: 3),
-        localeId: "es-ES",
+        localeId: "tts_language".tr(),
       );
     }
   }
@@ -391,12 +392,12 @@ class _LanguagePageState extends State<LanguagePage> {
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
-                    Icon(Icons.volume_up, color: Colors.white, size: 26),
-                    SizedBox(width: 8),
+                  children: [
+                    const Icon(Icons.volume_up, color: Colors.white, size: 26),
+                    const SizedBox(width: 8),
                     Text(
-                      "Escuchar",
-                      style: TextStyle(
+                      "button_listen".tr(),
+                      style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
                           fontWeight: FontWeight.bold),
@@ -410,7 +411,7 @@ class _LanguagePageState extends State<LanguagePage> {
           Align(
             alignment: Alignment.centerRight,
             child: Text(
-              "Powered by OpenAI",
+              "powered_by_openai".tr(),
               style: TextStyle(
                 color: Colors.white.withOpacity(0.6),
                 fontSize: 12,
@@ -455,7 +456,7 @@ class _LanguagePageState extends State<LanguagePage> {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  _isListening ? "Detener" : "Grabar",
+                  _isListening ? "button_stop".tr() : "button_record".tr(),
                   style: const TextStyle(color: Colors.white, fontSize: 20),
                 ),
                 const SizedBox(width: 10),
@@ -490,8 +491,8 @@ class _LanguagePageState extends State<LanguagePage> {
 
   Widget _buildRecognizedText() {
     final textToShow = _recognizedWords.isEmpty
-        ? "Presiona el botón y repite"
-        : "Has dicho:\n$_recognizedWords";
+        ? "speech_prompt".tr()
+        : "${'speech_result'.tr()}\n$_recognizedWords";
     return Text(
       textToShow,
       style: const TextStyle(fontSize: 16),
@@ -525,14 +526,14 @@ class _LanguagePageState extends State<LanguagePage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))
         ],
       ),
-      child: const Text(
-        "INSTRUCCIONES:\n\n1) Escucha la frase presionando \"Escuchar\".\n2) Presiona \"Grabar\" y di la frase.\n3) Si la pronuncias bien, pasarás a la siguiente frase!",
+      child: Text(
+        "instructions_speech".tr(),
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
       ),
     );
   }
@@ -541,7 +542,7 @@ class _LanguagePageState extends State<LanguagePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Lenguaje IA"),
+        title: Text("language_ai".tr()),
         centerTitle: true,
         backgroundColor: Palette.primaryColor,
       ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/core/constants/palette.dart';
@@ -42,15 +43,14 @@ class _RegisterFormState extends State<RegisterForm> {
       "https://wkzucoessridiczxnpdx.supabase.co/storage/v1/object/public/profile_photos//user_default.png";
 
   final List<String> areas = [
-    'Autonomía',
-    'Cognitiva',
-    'Educacional',
-    'Comprensión',
-    'Comunicación',
-    'Conducta',
-    'Emociones',
-    'Lenguaje',
-    'Sensorial',
+    'area_autonomy'.tr(),
+    'area_educational'.tr(),
+    'area_comprehension'.tr(),
+    'area_communication'.tr(),
+    'area_conduct'.tr(),
+    'area_emotions'.tr(),
+    'area_language'.tr(),
+    'area_sensory'.tr(),
   ];
   final Map<String, bool> selectedAreas = {};
 
@@ -132,7 +132,7 @@ class _RegisterFormState extends State<RegisterForm> {
       try {
         if (supabaseService.client.auth.currentUser == null) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('No estás autenticado')),
+            SnackBar(content: Text('snackbar_not_authenticated'.tr())),
           );
           return;
         }
@@ -155,11 +155,11 @@ class _RegisterFormState extends State<RegisterForm> {
         });
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Imagen subida exitosamente')),
+          SnackBar(content: Text('snackbar_image_upload_success'.tr())),
         );
       } catch (e) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error al subir la imagen: $e')),
+          SnackBar(content: Text('${'snackbar_image_upload_error'.tr()} $e')),
         );
         print(e);
       }
@@ -234,7 +234,7 @@ class _RegisterFormState extends State<RegisterForm> {
         nombrePacienteController.text.isEmpty ||
         apellidoPacienteController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Por favor, completa todos los campos')),
+        SnackBar(content: Text('snackbar_fill_all_fields'.tr())),
       );
       return false;
     }
@@ -246,22 +246,21 @@ class _RegisterFormState extends State<RegisterForm> {
         passwordController.text.isEmpty ||
         confirmPasswordController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Por favor, completa todos los campos')),
+        SnackBar(content: Text('snackbar_fill_all_fields'.tr())),
       );
       return false;
     }
 
     if (passwordController.text != confirmPasswordController.text) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Las contraseñas no coinciden')),
+        SnackBar(content: Text('snackbar_passwords_not_match'.tr())),
       );
       return false;
     }
 
     if (!_termsAccepted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Debes aceptar los términos y condiciones')),
+        SnackBar(content: Text('snackbar_accept_terms'.tr())),
       );
       return false;
     }
@@ -273,8 +272,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
     if (!emailRegex.hasMatch(email)) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text('Por favor, ingresa un correo electrónico válido')),
+        SnackBar(content: Text('snackbar_invalid_email'.tr())),
       );
       return false;
     }
@@ -286,7 +284,7 @@ class _RegisterFormState extends State<RegisterForm> {
     if (fechaNacimientoController.text.isEmpty ||
         nivelAutismoController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Por favor, completa todos los campos')),
+        SnackBar(content: Text('snackbar_autism_level_empty'.tr())),
       );
       return false;
     }
@@ -399,7 +397,7 @@ class _RegisterFormState extends State<RegisterForm> {
           height: 220,
         ),
         Text(
-          'Registro',
+          'register'.tr(),
           style: Theme.of(context)
               .textTheme
               .headlineMedium
@@ -411,22 +409,22 @@ class _RegisterFormState extends State<RegisterForm> {
             child: Column(
               children: [
                 CustomTextField(
-                  labelText: 'Nombre(s) del tutor',
+                  labelText: 'tutor_first_name'.tr(),
                   hintText: '(Luis Jeronimo)',
                   controller: nombreTutorController,
                 ),
                 CustomTextField(
-                  labelText: 'Apellidos del tutor',
+                  labelText: 'tutor_last_name'.tr(),
                   hintText: '(Loera Moreno)',
                   controller: apellidosTutorController,
                 ),
                 CustomTextField(
-                  labelText: 'Nombre(s) del paciente',
+                  labelText: 'patient_first_name'.tr(),
                   hintText: '(Victor Eduardo)',
                   controller: nombrePacienteController,
                 ),
                 CustomTextField(
-                  labelText: 'Apellidos del paciente',
+                  labelText: 'patient_last_name'.tr(),
                   hintText: '(Acosta Villalon)',
                   controller: apellidoPacienteController,
                 ),
@@ -446,7 +444,7 @@ class _RegisterFormState extends State<RegisterForm> {
                     }
                   },
                   child: Text(
-                    'Siguiente',
+                    'next'.tr(),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -471,7 +469,7 @@ class _RegisterFormState extends State<RegisterForm> {
           height: 250,
         ),
         Text(
-          'Registro',
+          'register'.tr(),
           style: Theme.of(context)
               .textTheme
               .headlineMedium
@@ -483,17 +481,17 @@ class _RegisterFormState extends State<RegisterForm> {
             child: Column(
               children: [
                 CustomTextField(
-                  labelText: 'Nombre de Usuario',
+                  labelText: 'username'.tr(),
                   hintText: '(jeronimo1@gmail.com)',
                   controller: nombreUsuarioController,
                   keyboardType: TextInputType.emailAddress,
                 ),
                 PasswordField(
-                  labelText: 'Contraseña',
+                  labelText: 'password'.tr(),
                   controller: passwordController,
                 ),
                 PasswordField(
-                  labelText: 'Confirmar Contraseña',
+                  labelText: 'confirm_password'.tr(),
                   controller: confirmPasswordController,
                 ),
                 Row(
@@ -515,17 +513,17 @@ class _RegisterFormState extends State<RegisterForm> {
                               .bodyMedium
                               ?.copyWith(color: Colors.black),
                           children: [
-                            const TextSpan(text: 'Acepto '),
+                            TextSpan(text: 'accept_terms'.tr()),
                             TextSpan(
-                                text: 'Términos ',
+                                text: 'terms'.tr(),
                                 style: const TextStyle(
                                   color: Palette.primaryColor,
                                   decoration: TextDecoration.underline,
                                 ),
                                 recognizer: _termsRecognizer),
-                            const TextSpan(text: 'y '),
+                            TextSpan(text: 'and'.tr()),
                             TextSpan(
-                                text: 'Condiciones de Servicio',
+                                text: 'service_conditions'.tr(),
                                 style: const TextStyle(
                                   color: Palette.primaryColor,
                                   decoration: TextDecoration.underline,
@@ -553,7 +551,7 @@ class _RegisterFormState extends State<RegisterForm> {
                     }
                   },
                   child: Text(
-                    'Siguiente',
+                    'next'.tr(),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -564,7 +562,7 @@ class _RegisterFormState extends State<RegisterForm> {
                 GestureDetector(
                   onTap: _previousPage,
                   child: Text(
-                    'Volver',
+                    'previous'.tr(),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           color: Palette.primaryColor,
                         ),
@@ -591,7 +589,7 @@ class _RegisterFormState extends State<RegisterForm> {
           ),
         ),
         Text(
-          'Personalizar perfil',
+          'edit_profile'.tr(),
           style: Theme.of(context)
               .textTheme
               .headlineMedium
@@ -611,7 +609,7 @@ class _RegisterFormState extends State<RegisterForm> {
                 GestureDetector(
                   onTap: _pickImage,
                   child: Text(
-                    'Subir foto',
+                    'upload_photo'.tr(),
                     style: Theme.of(context)
                         .textTheme
                         .titleSmall
@@ -623,22 +621,22 @@ class _RegisterFormState extends State<RegisterForm> {
                   onTap: _showDatePicker,
                   child: AbsorbPointer(
                     child: CustomDateField(
-                      labelText: 'Fecha de Nacimiento',
-                      hintText: 'Seleccione la fecha',
+                      labelText: 'birthdate'.tr(),
+                      hintText: 'select_date'.tr(),
                       controller: fechaNacimientoController,
                       onTap: _selectFechaNacimiento,
                     ),
                   ),
                 ),
                 Text(
-                  'Áreas de oportunidad',
+                  'opportunity_areas'.tr(),
                   style: Theme.of(context)
                       .textTheme
                       .titleMedium
                       ?.copyWith(color: Colors.black),
                 ),
                 Text(
-                  'Selecciona',
+                  'select'.tr(),
                   style: Theme.of(context)
                       .textTheme
                       .titleSmall
@@ -656,10 +654,10 @@ class _RegisterFormState extends State<RegisterForm> {
                 ),
                 const SizedBox(height: 10),
                 CustomDropdownField(
-                  labelText: 'Nivel de autismo diagnosticado',
-                  hintText: 'Seleccione una opción',
+                  labelText: 'diagnosed_autism_level'.tr(),
+                  hintText: 'select_option'.tr(),
                   controller: nivelAutismoController,
-                  items: const ['Grado 1', 'Grado 2', 'Grado 3'],
+                  items: ['grade_1'.tr(), 'grade_2'.tr(), 'grade_3'.tr()],
                   onChanged: (value) {
                     setState(() {
                       nivelAutismoController.text = value!;
@@ -682,7 +680,7 @@ class _RegisterFormState extends State<RegisterForm> {
                     }
                   },
                   child: Text(
-                    'Siguiente',
+                    'next'.tr(),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -694,7 +692,7 @@ class _RegisterFormState extends State<RegisterForm> {
                   child: GestureDetector(
                     onTap: _previousPage,
                     child: Text(
-                      'Volver',
+                      'previous'.tr(),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             color: Palette.primaryColor,
                           ),
@@ -725,7 +723,7 @@ class _RegisterFormState extends State<RegisterForm> {
           ),
         ),
         Text(
-          'Áreas de oportunidad',
+          'opportunity_areas'.tr(),
           style: Theme.of(context)
               .textTheme
               .headlineMedium
@@ -738,7 +736,7 @@ class _RegisterFormState extends State<RegisterForm> {
               children: [
                 // Texto de introducción
                 Text(
-                  'Descríbenos con mayor detalle las áreas de oportunidad seleccionadas con el fin de personalizar las actividades recomendadas en la aplicación móvil.',
+                  'describe_opportunities'.tr(),
                   style: Theme.of(context)
                       .textTheme
                       .bodyMedium
@@ -802,8 +800,7 @@ class _RegisterFormState extends State<RegisterForm> {
                         curve: Curves.easeInOut,
                       );
                     },
-                    child:
-                        const Icon(Icons.arrow_forward, color: Colors.white),
+                    child: const Icon(Icons.arrow_forward, color: Colors.white),
                   )
                 else
                   // En la última página, mostrar el botón "Guardar"
@@ -820,7 +817,7 @@ class _RegisterFormState extends State<RegisterForm> {
                     child: _isLoading
                         ? const CircularProgressIndicator()
                         : Text(
-                            'Guardar',
+                            'save'.tr(),
                             style: Theme.of(context)
                                 .textTheme
                                 .titleMedium
@@ -834,7 +831,7 @@ class _RegisterFormState extends State<RegisterForm> {
                 GestureDetector(
                   onTap: _previousPage,
                   child: Text(
-                    'Volver',
+                    'previous'.tr(),
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                           color: Palette.primaryColor,
                         ),

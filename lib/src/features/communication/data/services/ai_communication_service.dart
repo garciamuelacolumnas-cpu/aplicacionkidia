@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:http/http.dart' as http;
 import 'package:kidia/src/core/utils/json_parser.dart';
 import '../../domain/entities/communication_question.dart';
@@ -25,28 +26,38 @@ class AICommunicationService {
           {
             'role': 'user',
             'content': '''
-              Devuélveme **cinco** situaciones diferentes, cada una con este formato JSON (sin texto extra):
-              Cada una tiene que ser una situación breve diferente con una pregunte con enfoque diferente tambien, por ejemplo: “Tu hermanito rompió tu dibujo, ¿qué le podrías decir?”.
-              Luego devuelve EXACTAMENTE 3 OPCIONES DE RESPUESTA en un orden aleatorio (cada una de máximo 3–4 palabras) con estas características, NO TIENEN QUE ESTAR EN ESE ORDEN, REVUELVELAS EN CADA UNA QUE HAGAS:
-              Una respuesta NEGATIVA (rechazo suave).
-              Una respuesta AMABLE y EDUCATIVA (agradecimiento o petición de disculpa).
-              Una respuesta DIVERTIDA o SORPRENDENTE (fuera de contexto).
-              Marca con `answerIndex` la opción más amable.
-              RESPONDE SOLO EN JSON con este formato y REVUELVE EL ORDEN RESPUESTAS EN CADA SITUACION QUE ESTE EN UN LUGAR DIFERENTE, sin nada más ni texto extra:
+              ${'prompt'.tr()}
+              Devuélveme cinco situaciones diferentes **en un único array JSON**, sin ningún texto extra ni backticks. Cada elemento del array debe ser un objeto con estas tres propiedades:
 
-              {
-                "prompt": "…",
-                "options": ["…", "…", "…"],
-                "answerIndex": X
-              }
-            '''
+              - "prompt": el enunciado de la situación.
+              - "options": un array con exactamente 3 strings (cada opción de máximo 3–4 palabras) en orden aleatorio:
+                1. Una respuesta negativa (rechazo suave).
+                2. Una respuesta amable y educativa (agradecimiento o disculpa).
+                3. Una respuesta divertida o sorprendente.
+              - "answerIndex": el índice (0–2) de la opción más amable.
+
+              Ejemplo de formato de salida:
+              [
+                {
+                  "prompt": "Your friend took your toy without asking, what would you say?",
+                  "options": ["No, it's mine!", "Okay, let's share!", "I can fly like a bird!"],
+                  "answerIndex": 1
+                },
+                {
+                  "prompt": "Your sibling spilled juice on your drawing, how do you react?",
+                  "options": ["Oops, not my fault.", "It's okay, let's clean up.", "Juice party time!"],
+                  "answerIndex": 1
+                },
+                // tres objetos más...
+              ]
+              '''
           }
         ],
-        'max_tokens': 600,
+        'max_tokens': 700,
         'temperature': 0.9,
       }),
     );
-
+    print(res.body);
     if (res.statusCode != 200) {
       throw Exception('OpenAI chat error: HTTP ${res.statusCode}');
     }

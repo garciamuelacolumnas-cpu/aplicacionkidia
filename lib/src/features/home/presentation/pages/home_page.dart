@@ -1,4 +1,5 @@
 // lib/src/features/home/presentation/pages/home_page.dart
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/features/autonomia/presentation/pages/autonomy_page.dart';
 import 'package:kidia/src/features/auth/data/supabase_service.dart';
@@ -259,40 +260,40 @@ class _HomePageState extends State<PatientHomePage> {
             )
           : SingleChildScrollView(
               child: Center(
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 20),
-                      Text(
-                        '¡Hola! $avatarName',
-                        style: Theme.of(context).textTheme.headlineMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        '¡Vamos a practicar!',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 20),
-                      ...opportunityAreas.map((area) {
-                        return Column(
-                          children: [
-                            CategoryButton(
-                              imagePath: _locationImagePath(area),
-                              text: area,
-                              onPressed: () {
-                                _navigateToCategory(area);
-                              },
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            )
-                          ],
-                        );
-                      }).toList(),
-                    ],
-                  ),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 20),
+                    Text(
+                      '${'hello_user'.tr()} $avatarName',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      'welcome'.tr(),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 20),
+                    ...opportunityAreas.map((area) {
+                      return Column(
+                        children: [
+                          CategoryButton(
+                            imagePath: _locationImagePath(area),
+                            text: area,
+                            onPressed: () {
+                              _navigateToCategory(area);
+                            },
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          )
+                        ],
+                      );
+                    }).toList(),
+                  ],
                 ),
-          ),
+              ),
+            ),
     );
   }
 }

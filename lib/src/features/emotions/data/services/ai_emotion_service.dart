@@ -1,6 +1,7 @@
 // lib/src/features/emotions/data/services/ai_emotion_service.dart
 
 import 'dart:convert';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:http/http.dart' as http;
 import 'package:kidia/src/core/utils/json_parser.dart';
 import '../../domain/entities/emotion_question.dart';
@@ -25,6 +26,7 @@ class AIEmotionService {
           {
             'role': 'system',
             'content': '''
+              ${'prompt'.tr()}
               Eres un asistente que genera preguntas de reconocimiento de emociones para niños con TEA (4–8 años). Tienes una lista amplia de emociones primarias y secundarias (por ejemplo: Feliz, Enojado, Sorprendido, Aburrido, Orgulloso, Confundido, etc.). Cada vez debes:
               1. Seleccionar **aleatoriamente** tres emociones distintas de esa lista.
               2. Asegurarte de que “Triste”, “Cansado” y “Asustado” aparezcan **a lo sumo una vez** entre las tres.
@@ -34,6 +36,7 @@ class AIEmotionService {
                 "options": ["Emoción1","Emoción2","Emoción3"],
                 "answerIndex": X
               }
+              ${'prompt'.tr()}
             '''
           },
           {

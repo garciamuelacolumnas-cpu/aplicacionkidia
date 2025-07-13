@@ -1,5 +1,6 @@
 // lib/src/features/communication/presentation/pages/communication_page.dart
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
@@ -174,19 +175,19 @@ class _CommunicationPageState extends State<CommunicationPage> {
       appBar: AppBar(
         backgroundColor: Palette.primaryColor,
         elevation: 0,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.auto_awesome,
               color: Colors.white,
               size: 24,
             ),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text(
-              'Comunicación IA',
-              style: TextStyle(
+              'communication_ai'.tr(),
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -240,13 +241,11 @@ class _CommunicationPageState extends State<CommunicationPage> {
                                 offset: Offset(0, 4))
                           ],
                         ),
-                        child: const Text(
-                          'INSTRUCCIONES:\n'
-                          '1. Observa la situación.\n'
-                          '2. Escucha el audio.\n'
-                          '3. Elige la opción más amable.',
+                        child: Text(
+                          '${'instructions_communication_title'.tr()}\n'
+                          '${'instructions_communication_body'.tr()}',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontWeight: FontWeight.bold, fontSize: 16),
                         ),
                       ),
@@ -298,16 +297,16 @@ class _CommunicationPageState extends State<CommunicationPage> {
                                         ),
                                       ],
                                     ),
-                                    child: const Row(
+                                    child: Row(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Icon(Icons.volume_up,
+                                        const Icon(Icons.volume_up,
                                             size: 30, color: Colors.white),
-                                        SizedBox(width: 10),
+                                        const SizedBox(width: 10),
                                         Text(
-                                          'Escuchar',
-                                          style: TextStyle(
+                                          'button_listen'.tr(),
+                                          style: const TextStyle(
                                             color: Colors.white,
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
@@ -368,7 +367,7 @@ class _CommunicationPageState extends State<CommunicationPage> {
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
-                                      'Powered by OpenAI',
+                                      'powered_by_openai'.tr(),
                                       style: TextStyle(
                                         color: Colors.white.withOpacity(0.6),
                                         fontSize: 12,

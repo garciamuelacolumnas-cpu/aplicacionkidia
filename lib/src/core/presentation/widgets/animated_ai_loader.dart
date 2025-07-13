@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AnimatedAILoader extends StatefulWidget {
@@ -93,7 +94,7 @@ class _AnimatedAILoaderState extends State<AnimatedAILoader>
           ),
           const SizedBox(height: 20),
           Text(
-            'Creando con IA...',
+            'creating_with_ai'.tr(),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w500,

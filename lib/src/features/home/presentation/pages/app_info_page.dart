@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/core/constants/palette.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -52,26 +53,17 @@ class AppInfoPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text(
-                  "KID IA",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  "KID IA es una aplicación didáctica para pacientes con TEA. La app ofrece actividades interactivas que ayudan a mejorar la comunicación, autonomía y otras habilidades, utilizando tecnología de IA y reconocimiento de voz y trazos.",
-                  style: TextStyle(fontSize: 16),
+                Text(
+                  "app_description".tr(),
+                  style: const TextStyle(fontSize: 16),
                   textAlign: TextAlign.center,
                 ),
                 TextButton.icon(
                   onPressed: _launchTermsUrl,
                   icon: const Icon(Icons.policy_outlined),
-                  label: const Text(
-                    "Términos y condiciones de servicio",
-                    style: TextStyle(
+                  label: Text(
+                    "terms_and_conditions".tr(),
+                    style: const TextStyle(
                       fontSize: 16,
                       decoration: TextDecoration.underline,
                       color: Palette.primaryColor,
@@ -80,18 +72,20 @@ class AppInfoPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
                 // Datos Técnicos
-                _buildSectionTitle("Datos Técnicos"),
+                _buildSectionTitle("technical_data".tr()),
                 const SizedBox(height: 16),
-                _buildInfoCard("Versión", "1.0.9"),
-                _buildInfoCard("SDK Mínimo", "Android 21 / iOS 10"),
-                _buildInfoCard("Última Actualización", "Mayo 2025"),
+                _buildInfoCard("version".tr(), "2.0.0"),
+                _buildInfoCard("min_sdk".tr(), "Android 21 / iOS 10"),
+                _buildInfoCard("last_update".tr(), "may_2025".tr()),
                 const SizedBox(height: 32),
                 // Datos del Desarrollador
-                _buildSectionTitle("Datos del Desarrollador"),
+                _buildSectionTitle("developer_data".tr()),
                 const SizedBox(height: 16),
-                _buildInfoCard("Nombre", "Luis Jerónimo Loera Moreno"),
-                _buildInfoCard("Correo", "jeronimoloerac@gmail.com"),
-                _buildInfoCard("Teléfono", "+52 8331592116"),
+                _buildInfoCard(
+                    "developer_name".tr(), "Luis Jerónimo Loera Moreno"),
+                _buildInfoCard(
+                    "developer_email".tr(), "jeronimoloerac@gmail.com"),
+                _buildInfoCard("developer_phone".tr(), "+52 8331592116"),
                 const SizedBox(height: 32),
               ],
             ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/src/features/home/presentation/pages/home_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/specialist_home.dart';
@@ -55,7 +56,7 @@ class _LoginFormState extends State<LoginForm> {
 
     if (email != confirm) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Los correos electrónicos no coinciden')),
+        SnackBar(content: Text('error_emails_mismatch'.tr())),
       );
       return;
     }
@@ -63,23 +64,28 @@ class _LoginFormState extends State<LoginForm> {
     try {
       if (widget.isSpecialist) {
         await authProvider.signIn(email, isSpecialist: widget.isSpecialist);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text(
-                'Revisa tu correo para iniciar sesión como especialista')));
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('snackbar_check_email_specialist'.tr())));
         return;
       }
       await authProvider.signIn(email, isSpecialist: widget.isSpecialist);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content: Text(widget.isSpecialist
-                ? 'Revisa tu correo para iniciar sesión como especialista'
-                : 'Revisa tu correo para iniciar sesión')),
+                ? 'snackbar_check_email_specialist'.tr()
+                : 'snackbar_check_email'.tr())),
       );
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Ocurrió un error al iniciar sesión')),
+        SnackBar(content: Text('snackbar_error_signin'.tr())),
       );
     }
+  }
+
+  Future<void> _signInEsp() async {
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (_) => const SpecialistHomePage()),
+    );
   }
 
   @override
@@ -99,13 +105,13 @@ class _LoginFormState extends State<LoginForm> {
       child: Column(
         children: [
           CustomTextField(
-            labelText: 'Correo electrónico del paciente',
-            hintText: 'usuario@ejemplo.com',
+            labelText: 'patient_email_label'.tr(),
+            hintText: 'patient_email_hint'.tr(),
             controller: correoPacienteController,
           ),
           CustomTextField(
-            labelText: 'Confirmar correo electrónico',
-            hintText: 'usuario@ejemplo.com',
+            labelText: 'confirm_email_label'.tr(),
+            hintText: 'confirm_email_hint'.tr(),
             controller: confirmaCorreoPacienteController,
           ),
           const SizedBox(height: 20),
@@ -119,9 +125,13 @@ class _LoginFormState extends State<LoginForm> {
               ),
               padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
             ),
-            onPressed: authProvider.isLoading ? null : _signIn,
+            onPressed: widget.isSpecialist
+                ? _signInEsp
+                : (authProvider.isLoading ? null : _signIn),
             child: Text(
-              authProvider.isLoading ? 'Cargando...' : 'INICIAR SESIÓN',
+              authProvider.isLoading
+                  ? 'sign_in_loading'.tr()
+                  : 'sign_in_button'.tr(),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
@@ -137,7 +147,9 @@ class _LoginFormState extends State<LoginForm> {
               GestureDetector(
                 onTap: widget.onSpecialistTap,
                 child: Text(
-                  widget.isSpecialist ? '¿Eres tutor?' : '¿Eres Especialista?',
+                  widget.isSpecialist
+                      ? 'specialist_prompt_yes'.tr()
+                      : 'specialist_prompt_no'.tr(),
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       color: Colors.black,
                       decoration: TextDecoration.underline),

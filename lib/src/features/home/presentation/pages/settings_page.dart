@@ -1,5 +1,6 @@
 // lib/src/features/home/presentation/pages/settings_page.dart
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,7 +12,9 @@ class SettingsPage extends StatefulWidget {
 
 class _SettingsPageState extends State<SettingsPage> {
   // global
+  static const _kLangKey = 'localeChoice';
   bool _soundEnabled = true;
+  int _languageValue = 0;
 
   // tres ajustes separados
   int _successSound = 0;
@@ -27,12 +30,19 @@ class _SettingsPageState extends State<SettingsPage> {
   static const _kTracePencil = 'soundPencilChoice';
 
   // etiquetas comunes
-  static const _options = [
-    'Ding clásico',
-    'Campana suave',
-    'Sonido triunfal',
-    'Sonido Biunfal',
-    'Sonido Lapiz',
+  final _options = [
+    'option_ding'.tr(),
+    'option_bell'.tr(),
+    'option_triumphal'.tr(),
+    'option_biunfal'.tr(),
+    'option_pencil'.tr(),
+  ];
+
+  final _labels = [
+    'lang_auto'.tr(),
+    'lang_es'.tr(),
+    'lang_en'.tr(),
+    'lang_ko'.tr(),
   ];
 
   @override
@@ -44,12 +54,38 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _loadPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
+      _languageValue = prefs.getInt(_kLangKey) ?? 0;
       _soundEnabled = prefs.getBool(_kEnabledKey) ?? true;
       _successSound = prefs.getInt(_kSuccessKey) ?? 0;
       _finalSound = prefs.getInt(_kFinalKey) ?? 1;
       _traceSound = prefs.getInt(_kTraceKey) ?? 2;
       _tracePencil = prefs.getInt(_kTracePencil) ?? 4;
     });
+  }
+
+  Future<void> _setLanguage(int v) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_kLangKey, v);
+    setState(() => _languageValue = v);
+
+    // Aplicamos la localización en caliente:
+    late Locale newLocale;
+    if (v == 0) {
+      // Usar sistema: buscamos el locale de sistema dentro de nuestros soportados
+      final sys = WidgetsBinding.instance.window.locale;
+      newLocale = context.supportedLocales.firstWhere(
+        (l) => l.languageCode == sys.languageCode,
+        orElse: () => context.fallbackLocale!,
+      );
+    } else if (v == 1) {
+      newLocale = const Locale('es');
+    } else if (v == 2) {
+      newLocale = const Locale('en');
+    } else {
+      newLocale = const Locale('ko');
+    }
+
+    await context.setLocale(newLocale);
   }
 
   Future<void> _setEnabled(bool v) async {
@@ -80,21 +116,21 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Configuración'),
+        title: Text('settings_title'.tr()),
         backgroundColor: Theme.of(context).colorScheme.primary,
       ),
       body: ListView(
         children: [
           SwitchListTile(
-            title: const Text('Efectos de sonido'),
-            subtitle: const Text('Activar/desactivar todos'),
+            title: Text('sound_effects'.tr()),
+            subtitle: Text('sound_effects_subtitle'.tr()),
             value: _soundEnabled,
             onChanged: _setEnabled,
             secondary: const Icon(Icons.volume_up),
           ),
           const Divider(),
           ListTile(
-            title: const Text('Sonido felicitación (éxito)'),
+            title: Text('sound_success'.tr()),
             subtitle: Text(_options[_successSound]),
             leading: const Icon(Icons.emoji_events, color: Colors.green),
             trailing: DropdownButton<int>(
@@ -115,7 +151,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(),
           ListTile(
-            title: const Text('Sonido felicitación (final)'),
+            title: Text('sound_final'.tr()),
             subtitle: Text(_options[_finalSound]),
             leading: const Icon(Icons.emoji_events, color: Colors.amber),
             trailing: DropdownButton<int>(
@@ -136,7 +172,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(),
           ListTile(
-            title: const Text('Sonido trazo de letra'),
+            title: Text('sound_trace'.tr()),
             subtitle: Text(_options[_tracePencil]),
             leading: const Icon(Icons.create, color: Colors.blue),
             trailing: DropdownButton<int>(
@@ -153,6 +189,25 @@ class _SettingsPageState extends State<SettingsPage> {
                       if (v != null) _setPencil(v);
                     }
                   : null,
+            ),
+          ),
+          const Divider(),
+          ListTile(
+            title: Text('language'.tr()),
+            subtitle: Text(_labels[_languageValue]),
+            leading: const Icon(Icons.language),
+            trailing: DropdownButton<int>(
+              value: _languageValue,
+              items: List.generate(
+                _labels.length,
+                (i) => DropdownMenuItem(
+                  value: i,
+                  child: Text(_labels[i]),
+                ),
+              ),
+              onChanged: (v) {
+                if (v != null) _setLanguage(v);
+              },
             ),
           ),
         ],

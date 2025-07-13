@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:kidia/src/features/autonomia/domain/entities/therapy_activity.dart';
 
 import 'typewriter_text.dart';
@@ -65,9 +66,9 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                 height: 24,
               ),
               const SizedBox(width: 8),
-              const Text(
-                "Powered by OpenAI",
-                style: TextStyle(
+              Text(
+                "powered_by_openai".tr(),
+                style: const TextStyle(
                   color: Colors.white54,
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
@@ -78,8 +79,8 @@ class _ResponseBubbleState extends State<ResponseBubble> {
           const SizedBox(height: 10),
           TypewriterText(
             text: widget.isPhotoBased
-                ? 'Aquí están las actividades basadas en la imagen seleccionada:'
-                : 'Aquí están las actividades basadas en el ambiente descrito:',
+                ? 'activities_based_on_photo'.tr()
+                : 'activities_based_on_description'.tr(),
             textStyle: const TextStyle(
               fontStyle: FontStyle.italic,
               color: Colors.white,
@@ -134,7 +135,7 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                         ),
                       ),
                       TypewriterText(
-                        text: 'Objetos a usar: $objetosText',
+                        text: '${'objects_to_use'.tr()} $objetosText',
                         textStyle: const TextStyle(
                           color: Colors.white60,
                         ),
@@ -284,9 +285,9 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                       ),
                     ),
                     const SizedBox(height: 20),
-                    const Text(
-                      "Pasos:",
-                      style: TextStyle(
+                    Text(
+                      "steps".tr(),
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
@@ -324,7 +325,8 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                             if (widget.isPlaying) {
                               await widget.flutterTts.pause();
                             } else {
-                              await widget.flutterTts.setLanguage("es-ES");
+                              await widget.flutterTts
+                                  .setLanguage("tts_language".tr());
                               await widget.flutterTts.setPitch(1.0);
                               await widget.flutterTts.setIosAudioCategory(
                                 IosTextToSpeechAudioCategory.playback,
@@ -342,7 +344,7 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                                 });
                               }
                               await widget.flutterTts.speak(
-                                  "$name. $description. Pasos: ${steps.join(', ')}");
+                                  "$name. $description. ${"steps".tr()} ${steps.join(', ')}");
                             }
                             setStateBottomSheet(() {
                               widget.onSetIsPlaying(!widget.isPlaying);
@@ -353,7 +355,7 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                             color: Palette.secondaryColor,
                           ),
                           label: Text(
-                            widget.isPlaying ? "Pausar" : "Escuchar",
+                            widget.isPlaying ? "pause".tr() : "listen".tr(),
                             style:
                                 const TextStyle(color: Palette.secondaryColor),
                           ),
@@ -367,10 +369,11 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                         ElevatedButton.icon(
                           onPressed: () async {
                             await widget.flutterTts.stop();
-                            await widget.flutterTts.setLanguage("es-ES");
+                            await widget.flutterTts
+                                .setLanguage("tts_language".tr());
                             await widget.flutterTts.setPitch(1.0);
                             await widget.flutterTts.speak(
-                                "$name. $description. Pasos: ${steps.join(', ')}");
+                                "$name. $description. ${"steps".tr()} ${steps.join(', ')}");
                             setStateBottomSheet(() {
                               widget.onSetIsPlaying(true);
                               widget.onSetIsRestart(true);
@@ -378,9 +381,9 @@ class _ResponseBubbleState extends State<ResponseBubble> {
                           },
                           icon: const Icon(Icons.replay,
                               color: Palette.primaryColor),
-                          label: const Text(
-                            "Desde el Principio",
-                            style: TextStyle(color: Palette.primaryColor),
+                          label: Text(
+                            "from_the_beginning".tr(),
+                            style: const TextStyle(color: Palette.primaryColor),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Palette.secondaryColor,

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mailer/mailer.dart';
@@ -70,8 +71,8 @@ class _InformePageState extends State<InformePage> {
         Navigator.of(context).pop();
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Informe enviado exitosamente"),
+        SnackBar(
+          content: Text("snackbar_report_success".tr()),
           backgroundColor: Colors.green,
         ),
       );
@@ -85,7 +86,7 @@ class _InformePageState extends State<InformePage> {
     } on MailerException catch (e) {
       debugPrint("Fallo al enviar el mensaje: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Error al enviar informe: $e")),
+        SnackBar(content: Text("${"snackbar_report_error".tr()} $e")),
       );
     }
 
@@ -106,7 +107,7 @@ class _InformePageState extends State<InformePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Informe"),
+        title: Text("page_title_report".tr()),
         centerTitle: true,
         backgroundColor: Palette.primaryColor,
       ),
@@ -134,8 +135,7 @@ class _InformePageState extends State<InformePage> {
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Text(
-                      "Reporta errores, recomendaciones o cualquier inconveniente de la app. "
-                      "Si es necesario, adjunta fotos para ayudarnos a identificar el problema.",
+                      "${"report_instructions".tr()}${"attach_photos_note".tr()}",
                       style: const TextStyle(
                         fontSize: 16,
                         fontStyle: FontStyle.italic,
@@ -161,7 +161,7 @@ class _InformePageState extends State<InformePage> {
                         TextFormField(
                           controller: _nameController,
                           decoration: InputDecoration(
-                            labelText: "Nombre Completo",
+                            labelText: "label_full_name".tr(),
                             enabledBorder: OutlineInputBorder(
                               borderSide: const BorderSide(
                                   color: Palette.primaryColor, width: 2),
@@ -175,7 +175,7 @@ class _InformePageState extends State<InformePage> {
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return "Por favor ingresa tu nombre completo";
+                              return "validator_full_name".tr();
                             }
                             return null;
                           },
@@ -185,7 +185,7 @@ class _InformePageState extends State<InformePage> {
                         TextFormField(
                           controller: _emailController,
                           decoration: InputDecoration(
-                            labelText: "Correo Electrónico",
+                            labelText: "label_email".tr(),
                             enabledBorder: OutlineInputBorder(
                               borderSide: const BorderSide(
                                   color: Palette.primaryColor, width: 2),
@@ -200,12 +200,12 @@ class _InformePageState extends State<InformePage> {
                           keyboardType: TextInputType.emailAddress,
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return "Por favor ingresa tu correo electrónico";
+                              return "validator_email_empty".tr();
                             }
                             if (!RegExp(
                                     r"^[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$")
                                 .hasMatch(value.trim())) {
-                              return "Ingresa un correo válido";
+                              return "validator_email_invalid".tr();
                             }
                             return null;
                           },
@@ -215,7 +215,7 @@ class _InformePageState extends State<InformePage> {
                         TextFormField(
                           controller: _problemController,
                           decoration: InputDecoration(
-                            labelText: "Descripción del Problema",
+                            labelText: "label_problem_description".tr(),
                             enabledBorder: OutlineInputBorder(
                               borderSide: const BorderSide(
                                   color: Palette.primaryColor, width: 2),
@@ -230,7 +230,7 @@ class _InformePageState extends State<InformePage> {
                           maxLines: 5,
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return "Por favor describe el problema";
+                              return "validator_problem_description".tr();
                             }
                             return null;
                           },
@@ -243,9 +243,9 @@ class _InformePageState extends State<InformePage> {
                               onPressed: _pickImage,
                               icon: const Icon(Icons.attach_file,
                                   color: Colors.white),
-                              label: const Text(
-                                "Adjuntar Foto",
-                                style: TextStyle(color: Colors.white),
+                              label: Text(
+                                "button_attach_photo".tr(),
+                                style: const TextStyle(color: Colors.white),
                               ),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Palette.primaryColor,
@@ -256,7 +256,7 @@ class _InformePageState extends State<InformePage> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              "${_attachments.length} adjunto(s)",
+                              "${_attachments.length} ${"attachments_count".tr()}",
                               style: const TextStyle(fontSize: 16),
                             ),
                           ],
@@ -280,9 +280,10 @@ class _InformePageState extends State<InformePage> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text(
-                            "Enviar Informe",
-                            style: TextStyle(fontSize: 18, color: Colors.white),
+                          child: Text(
+                            "button_submit_report".tr(),
+                            style: const TextStyle(
+                                fontSize: 18, color: Colors.white),
                           ),
                         ),
                 ),

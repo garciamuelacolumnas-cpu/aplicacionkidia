@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:kidia/src/features/home/presentation/pages/patientDetailsPage.dart';
 import 'package:kidia/src/features/home/presentation/pages/qr_scanner_page.dart';
 import 'package:flutter/material.dart';
@@ -17,12 +18,16 @@ class SpecialistHomePage extends StatelessWidget {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           backgroundColor: Colors.white,
+          titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+          contentPadding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+          actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          actionsAlignment: MainAxisAlignment.center,
           title: Column(
             children: [
               Container(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.teal[700],
+                  color: const Color(0xFF2E7D32),
                   borderRadius: BorderRadius.circular(15),
                 ),
                 child: Image.asset(
@@ -30,61 +35,70 @@ class SpecialistHomePage extends StatelessWidget {
                   height: 80,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               const Text(
-                "KID-IA para Especialistas",
+                'Specialist',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
+              const SizedBox(height: 6),
+              const Divider(color: Colors.grey),
             ],
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: const [
               Text(
-                "Versión: 1.0.0",
+                'Version: 1.0.0',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 8),
               Text(
-                "Una plataforma avanzada de IA para apoyar la evaluación y seguimiento de pacientes con TEA.",
+                'An advanced AI platform to support the assessment and monitoring of ASD patients.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
+              SizedBox(height: 32),
             ],
           ),
           actions: [
             ElevatedButton.icon(
               onPressed: () async {
                 await Supabase.instance.client.auth.signOut();
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (context) => const SplashScreen()),
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const LoginPage()),
+                  (route) => false,
                 );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
                 foregroundColor: Colors.white,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                    borderRadius: BorderRadius.circular(10)),
+                elevation: 4,
               ),
               icon: const Icon(
                 Icons.exit_to_app,
                 size: 20,
-                color: Palette.secondaryColor,
+                color: Colors.white,
               ),
               label: const Text(
-                "Cerrar Sesión",
+                'Log Out',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
             TextButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.of(context).pop(),
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.black87,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              ),
               child: const Text(
-                "Cerrar",
-                style: TextStyle(fontSize: 16),
+                'Close',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -98,11 +112,11 @@ class SpecialistHomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Especialista",
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          "specialist".tr(),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: Colors.teal[700],
+        backgroundColor: Color(0xFF2E7D32),
         leading: Builder(builder: (context) {
           return IconButton(
             icon: const Icon(Icons.menu, size: 32), // Menú más sutil
@@ -124,7 +138,7 @@ class SpecialistHomePage extends StatelessWidget {
           children: [
             DrawerHeader(
               decoration: BoxDecoration(
-                color: Colors.teal[700],
+                color: Color(0xFF2E7D32),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -140,22 +154,14 @@ class SpecialistHomePage extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.home),
-              title: const Text('Inicio'),
+              title: Text('home'.tr()),
               onTap: () {
                 Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.person),
-              title: const Text('Perfil'),
-              onTap: () {
-                Navigator.pop(context);
-                // Aquí iría la navegación a la página de perfil
               },
             ),
             ListTile(
               leading: const Icon(Icons.settings),
-              title: const Text('Configuraciones'),
+              title: Text('settings'.tr()),
               onTap: () {
                 Navigator.pop(context);
                 // Aquí iría la navegación a configuración
@@ -168,60 +174,101 @@ class SpecialistHomePage extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            Stack(
-              alignment: Alignment.topRight,
-              children: [
-                const CircleAvatar(
-                  radius: 50,
-                  backgroundImage: AssetImage(
-                      'assets/images/profile/specialist_default.jpeg'),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 5,
-                        offset: const Offset(0, 3),
+            Card(
+              elevation: 5,
+              shadowColor: Colors.black,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Stack(
+                      alignment: Alignment.bottomRight,
+                      children: [
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundColor: Colors.grey[200],
+                          backgroundImage: const AssetImage(
+                              'assets/images/profile/specialist_default.jpeg'),
+                        ),
+                        // Botón editar
+                        Material(
+                          color: Colors.white,
+                          shape: const CircleBorder(),
+                          elevation: 2,
+                          child: InkWell(
+                            customBorder: const CircleBorder(),
+                            onTap: () {/* editar perfil */},
+                            child: const Padding(
+                              padding: EdgeInsets.all(8),
+                              child: Icon(
+                                Icons.edit,
+                                size: 20,
+                                color: Color(0xFF2E7D32),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      "Mtra. Teódula Del Ángel Arteaga",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
-                  child: const Icon(Icons.edit, size: 24, color: Colors.teal),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      "Licensed Psychologist",
+                      style: TextStyle(
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Divider(color: Colors.grey[300], thickness: 1),
+                    const SizedBox(height: 16),
+                    // Etiqueta de disponibilidad
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 6, horizontal: 12),
+                      decoration: BoxDecoration(
+                        color: Colors.green[50],
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: const [
+                          Icon(Icons.schedule,
+                              size: 18, color: Color(0xFF2E7D32)),
+                          SizedBox(width: 6),
+                          Text(
+                            "Available: Monday to Friday 9 AM - 4 PM",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Color(0xFF2E7D32),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-            const SizedBox(height: 20),
-            const Text(
-              "Mtra. Teódula Del Ángel Arteaga",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-            const Text(
-              "Licenciada en Psicología",
-              style: TextStyle(fontSize: 16, color: Colors.grey),
-            ),
-            const Divider(height: 30, thickness: 1),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
-                Icon(Icons.schedule, color: Colors.teal, size: 20),
-                SizedBox(width: 5),
-                Text(
-                  "Disponible: Lunes a Viernes 9 AM - 4 PM",
-                  style: TextStyle(fontSize: 14),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
             Expanded(
               child: ListView(
                 children: [
                   _buildPatientCard(
                     context,
                     "Rodrigo Hernández",
-                    "Autismo Grado 2",
+                    "Autism Level 2",
                     'assets/images/profile/avatar_default.jpg',
                     "12/06/2016",
                     "María López",
@@ -242,7 +289,7 @@ class SpecialistHomePage extends StatelessWidget {
                   _buildPatientCard(
                     context,
                     "Isaac Soto",
-                    "Autismo Grado 2",
+                    "Autism Level 2",
                     'assets/images/profile/avatar_default.jpg',
                     "15/09/2017",
                     "Carlos Méndez",
@@ -273,119 +320,181 @@ class SpecialistHomePage extends StatelessWidget {
             MaterialPageRoute(builder: (context) => const QRScannerPage()),
           );
         },
-        backgroundColor: Colors.teal,
+        backgroundColor: Color(0xFF2E7D32),
         child: const Icon(Icons.qr_code_scanner, color: Colors.white),
       ),
     );
   }
 
   Widget _buildPatientCard(
-      BuildContext context,
-      String name,
-      String condition,
-      String urlImage,
-      String birthDate,
-      String tutorName,
-      String accountCreated,
-      List<Map<String, dynamic>> progressData) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 6,
-            offset: const Offset(0, 4),
+    BuildContext context,
+    String name,
+    String condition,
+    String urlImage,
+    String birthDate,
+    String tutorName,
+    String accountCreated,
+    List<Map<String, dynamic>> progressData,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Container(
+        decoration: BoxDecoration(
+          // Degradado ligero alrededor del Card
+          gradient: LinearGradient(
+            colors: [Color(0xFF2E7D32).withOpacity(0.3), Colors.white],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-        ],
-      ),
-      child: Stack(
-        children: [
-          // Margen degradado alrededor de la tarjeta
-          Container(
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF00A67E), Color(0xFF00C58C)], // Verde moderno
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white, // Fondo blanco dentro del margen degradado
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: ListTile(
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                leading: CircleAvatar(
-                  backgroundImage: AssetImage(urlImage),
-                  radius: 28,
-                ),
-                title: Text(
-                  name,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                    color: Colors.black87,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        padding: const EdgeInsets.all(2),
+        child: Card(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          elevation: 4,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => PatientDetailsPage(
+                    name: name,
+                    birthDate: birthDate,
+                    tutorName: tutorName,
+                    accountCreated: accountCreated,
+                    progressData: progressData,
                   ),
                 ),
-                subtitle: Row(
-                  children: [
-                    const Icon(Icons.local_hospital,
-                        size: 16, color: Colors.grey),
-                    const SizedBox(width: 5),
-                    Text(
-                      "Condición: $condition",
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black54,
+              );
+            },
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              child: Row(
+                children: [
+                  // Avatar + edit icon overlay
+                  Stack(
+                    children: [
+                      CircleAvatar(
+                        radius: 32,
+                        backgroundImage: AssetImage(urlImage),
                       ),
-                    ),
-                  ],
-                ),
-                trailing: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.teal[50],
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
+                      Positioned(
+                        right: -2,
+                        bottom: -2,
+                        child: Material(
+                          color: Colors.white,
+                          shape: const CircleBorder(),
+                          elevation: 2,
+                          child: Icon(
+                            Icons.edit,
+                            color: Color(0xFF2E7D32),
+                            size: 20,
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                  child: const Icon(
-                    Icons.arrow_forward_ios,
-                    size: 20,
-                    color: Colors.teal,
-                  ),
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => PatientDetailsPage(
-                        name: name,
-                        birthDate: birthDate,
-                        tutorName: tutorName,
-                        accountCreated: accountCreated,
-                        progressData: progressData,
-                      ),
+
+                  const SizedBox(width: 16),
+
+                  // Datos principales
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Nombre
+                        Text(
+                          name,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+
+                        // Condición como chip
+                        Chip(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          backgroundColor: Colors.grey.shade100,
+                          label: Text(
+                            condition,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: Colors.black54,
+                            ),
+                          ),
+                          avatar: const Icon(
+                            Icons.local_hospital,
+                            size: 16,
+                            color: Colors.grey,
+                          ),
+                        ),
+
+                        const SizedBox(height: 8),
+
+                        // Fechas y tutor en dos filas
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 4,
+                          children: [
+                            _InfoLabel(
+                              icon: Icons.cake,
+                              text: birthDate,
+                            ),
+                            _InfoLabel(
+                              icon: Icons.people,
+                              text: tutorName,
+                            ),
+                            _InfoLabel(
+                              icon: Icons.calendar_today,
+                              text: accountCreated,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  );
-                },
+                  ),
+
+                  // Flecha de navegación
+                  const Icon(
+                    Icons.chevron_right,
+                    size: 28,
+                    color: Colors.grey,
+                  ),
+                ],
               ),
             ),
           ),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+class _InfoLabel extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const _InfoLabel({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: Colors.grey.shade600),
+        const SizedBox(width: 4),
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.grey.shade800,
+          ),
+        ),
+      ],
     );
   }
 }

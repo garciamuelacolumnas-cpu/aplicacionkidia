@@ -21,13 +21,12 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: Palette.primaryColor,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          physics: ClampingScrollPhysics(),
-          child: Center(
+      body: const SafeArea(
+        child: Column(children: [
+          Expanded(
             child: RegisterForm(),
           ),
-        ),
+        ]),
       ),
     );
   }

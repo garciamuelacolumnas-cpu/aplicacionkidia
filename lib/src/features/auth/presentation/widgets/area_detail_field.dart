@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kidia/src/features/auth/presentation/widgets/custom_text_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 
 class AreaDetailField extends StatelessWidget {
   final String areaName;
@@ -15,7 +16,7 @@ class AreaDetailField extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomTextField(
       labelText: areaName,
-      hintText: 'Escribe aquí',
+      hintText: 'label_enter_area'.tr(),
       controller: controller,
       maxLines: 2,
     );

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:kidia/injection_container.dart';
 import 'package:kidia/src/core/constants/palette.dart';
@@ -143,19 +144,19 @@ class _EmotionsPageState extends State<EmotionsPage> {
       appBar: AppBar(
         backgroundColor: Palette.primaryColor,
         elevation: 0,
-        title: const Row(
+        title: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.auto_awesome,
               color: Colors.white,
               size: 24,
             ),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text(
-              'Emociones IA',
-              style: TextStyle(
+              'emotions_ai'.tr(),
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -215,20 +216,18 @@ class _EmotionsPageState extends State<EmotionsPage> {
                         ],
                       ),
                       child: Column(
-                        children: const [
+                        children: [
                           Text(
-                            'INSTRUCCIONES',
-                            style: TextStyle(
+                            'instructions_emotions_title'.tr(),
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
                             ),
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
-                            '1. Observa la imagen.\n'
-                            '2. Selecciona cómo se siente la persona de la imagen.\n'
-                            '3. Pulsa tu respuesta.',
-                            style: TextStyle(
+                            'instructions_emotions_body'.tr(),
+                            style: const TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.w500),
                             textAlign: TextAlign.center,
                           ),
@@ -249,10 +248,10 @@ class _EmotionsPageState extends State<EmotionsPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const TypewriterText(
-                              text: 'Mira la imagen y escoge una emoción',
+                            TypewriterText(
+                              text: 'choose_image_emotion'.tr(),
                               textAlign: TextAlign.center,
-                              textStyle: TextStyle(
+                              textStyle: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
@@ -313,9 +312,9 @@ class _EmotionsPageState extends State<EmotionsPage> {
                                       ),
                                     ),
                                     const SizedBox(width: 8),
-                                    const Text(
-                                      "Creada por OpenAI",
-                                      style: TextStyle(
+                                    Text(
+                                      "powered_by_openai".tr(),
+                                      style: const TextStyle(
                                         color: Colors.white70,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
@@ -345,13 +344,13 @@ class _EmotionsPageState extends State<EmotionsPage> {
                                     ],
                                   ),
                                   child: Row(
-                                    children: const [
-                                      Icon(Icons.auto_awesome,
+                                    children: [
+                                      const Icon(Icons.auto_awesome,
                                           size: 14, color: Colors.white),
-                                      SizedBox(width: 6),
+                                      const SizedBox(width: 6),
                                       Text(
-                                        'Potenciado por DALL·E',
-                                        style: TextStyle(
+                                        'dalle_powered'.tr(),
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
