@@ -1,11 +1,16 @@
 // lib/src/features/home/presentation/pages/home_page.dart
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:kidia/src/core/services/connectivity_service.dart';
 import 'package:kidia/src/features/autonomia/presentation/pages/autonomy_page.dart';
 import 'package:kidia/src/features/auth/data/supabase_service.dart';
 import 'package:kidia/src/features/communication/presentation/pages/communication_page.dart';
 import 'package:kidia/src/features/comprehension/presentation/pages/comprehension_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/offline_communication_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/offline_languaje_page.dart';
 import 'package:kidia/src/features/home/presentation/widgets/category_button_shimmer.dart';
+import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:kidia/src/features/educational/presentation/pages/educational_page.dart';
 import 'package:kidia/src/features/emotions/presentation/pages/emotions_page.dart';
@@ -36,6 +41,13 @@ class _HomePageState extends State<PatientHomePage> {
   String? avatarTutorLastName;
   int? avatarAge;
   List<String> opportunityAreas = [];
+  late final ConnectivityService connService;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    connService = context.read<ConnectivityService>();
+  }
 
   Future<void> _loadUserProfile() async {
     setState(() {
@@ -103,7 +115,9 @@ class _HomePageState extends State<PatientHomePage> {
     _loadUserProfile();
   }
 
-  void _navigateToCategory(String category) {
+  void _navigateToCategory(String category) async {
+    final online = await connService.isOnline;
+
     switch (category) {
       case 'Educacional':
         Navigator.push(context,
@@ -118,8 +132,17 @@ class _HomePageState extends State<PatientHomePage> {
             context, MaterialPageRoute(builder: (_) => const EmotionsPage()));
         break;
       case 'Lenguaje':
-        Navigator.push(
-            context, MaterialPageRoute(builder: (_) => const LanguagePage()));
+        if (online) {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const LanguagePage())); // Versión online
+        } else {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const OfflineLanguagePage())); // Offline
+        }
         break;
       case 'Sensorial':
         Navigator.pushNamed(context, '/sensorial');
@@ -132,8 +155,18 @@ class _HomePageState extends State<PatientHomePage> {
             MaterialPageRoute(builder: (_) => const ComprehensionPage()));
         break;
       case 'Comunicación':
-        Navigator.push(context,
-            MaterialPageRoute(builder: (_) => const CommunicationPage()));
+        if (online) {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const CommunicationPage())); // Versión online
+        } else {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const OfflineCommunicationPage())); // Offline
+        }
+        break;
       default:
         break;
     }
@@ -182,118 +215,197 @@ class _HomePageState extends State<PatientHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Palette.primaryColor,
-        leading: Builder(builder: (context) {
-          return IconButton(
-            icon: const Icon(
-              Icons.menu,
-              size: 40,
-            ),
-            onPressed: () {
-              Scaffold.of(context).openDrawer();
-            },
-          );
-        }),
-        actions: [
-          avatarUrl != null
-              ? GestureDetector(
-                  onTap: _showProfilePopup,
-                  child: CircleAvatar(
-                    backgroundImage: NetworkImage(avatarUrl!),
-                  ),
-                )
-              : GestureDetector(
-                  onTap: null,
-                  child: CircleAvatar(
-                    backgroundColor: Palette.secondaryColor,
-                    child: Icon(
-                      Icons.person,
-                      color: Palette.primaryColor,
-                      size: MediaQuery.of(context).size.width * 0.08,
+    return StreamBuilder<bool>(
+        stream: connService.onStatusChange,
+        initialData: true,
+        builder: (context, snapshot) {
+          final online = snapshot.data ?? true;
+          return Scaffold(
+              appBar: AppBar(
+                backgroundColor: Palette.primaryColor,
+                leading: Builder(builder: (context) {
+                  return IconButton(
+                    icon: const Icon(
+                      Icons.menu,
+                      size: 40,
                     ),
-                  )),
-          const SizedBox(width: 10)
-        ],
-      ),
-      drawer: const SideMenu(),
-      body: _isLoading
-          ? Center(
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-                child: Shimmer.fromColors(
-                  baseColor: Colors.grey.shade300,
-                  highlightColor: Colors.grey.shade100,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 270,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        width: 180,
-                        height: 35,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      const SizedBox(height: 24),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 10,
-                        children: List.generate(
-                            6, (_) => const CategoryButtonPlaceholder()),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            )
-          : SingleChildScrollView(
-              child: Center(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 20),
-                    Text(
-                      '${'hello_user'.tr()} $avatarName',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      'welcome'.tr(),
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 20),
-                    ...opportunityAreas.map((area) {
-                      return Column(
-                        children: [
-                          CategoryButton(
-                            imagePath: _locationImagePath(area),
-                            text: area,
-                            onPressed: () {
-                              _navigateToCategory(area);
-                            },
+                    onPressed: () {
+                      Scaffold.of(context).openDrawer();
+                    },
+                  );
+                }),
+                actions: [
+                  avatarUrl != null
+                      ? GestureDetector(
+                          onTap: _showProfilePopup,
+                          child: CircleAvatar(
+                            backgroundImage: NetworkImage(avatarUrl!),
                           ),
-                          const SizedBox(
-                            height: 10,
-                          )
-                        ],
-                      );
-                    }).toList(),
-                  ],
-                ),
+                        )
+                      : GestureDetector(
+                          onTap: null,
+                          child: CircleAvatar(
+                            backgroundColor: Palette.secondaryColor,
+                            child: Icon(
+                              Icons.person,
+                              color: Palette.primaryColor,
+                              size: MediaQuery.of(context).size.width * 0.08,
+                            ),
+                          )),
+                  const SizedBox(width: 10)
+                ],
               ),
-            ),
-    );
+              drawer: const SideMenu(),
+              body: Column(children: [
+                if (!online) ...[
+                  Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.wifi_off,
+                            size: 64,
+                            color: Colors.grey[600],
+                          ),
+                          const SizedBox(width: 16),
+                          Column(
+                            children: [
+                              Text(
+                                'sin_conexion'.tr(),
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium
+                                    ?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.grey[600],
+                                    ),
+                              ),
+                              Divider(
+                                color: Colors.grey[600],
+                                thickness: 2,
+                                height: 2,
+                                indent: 0,
+                                endIndent: 0,
+                              ),
+                              Text(
+                                'modelo_qwen'.tr(),
+                                style: const TextStyle(
+                                    color: Colors.grey, fontSize: 16),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      ...opportunityAreas.map((area) {
+                        final isEnabled =
+                            area == 'Comunicación' || area == 'Lenguaje';
+                        return Opacity(
+                          opacity: isEnabled ? 0.9 : 0.3,
+                          child: Column(
+                            children: [
+                              CategoryButton(
+                                imagePath: _locationImagePath(area),
+                                text: area,
+                                onPressed: isEnabled
+                                    ? () => _navigateToCategory(area)
+                                    : () {},
+                              ),
+                              const SizedBox(height: 10),
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                    ],
+                  )
+                ] else ...[
+                  _isLoading
+                      ? Center(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 24),
+                            child: Shimmer.fromColors(
+                              baseColor: Colors.grey.shade300,
+                              highlightColor: Colors.grey.shade100,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    width: 270,
+                                    height: 34,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    width: 180,
+                                    height: 35,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 24),
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 10,
+                                    children: List.generate(
+                                        6,
+                                        (_) =>
+                                            const CategoryButtonPlaceholder()),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        )
+                      : SingleChildScrollView(
+                          child: Center(
+                            child: Column(
+                              children: [
+                                const SizedBox(height: 20),
+                                Text(
+                                  '${'hello_user'.tr()} $avatarName',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                Text(
+                                  'welcome'.tr(),
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
+                                ),
+                                const SizedBox(height: 20),
+                                ...opportunityAreas.map((area) {
+                                  return Column(
+                                    children: [
+                                      CategoryButton(
+                                        imagePath: _locationImagePath(area),
+                                        text: area,
+                                        onPressed: () {
+                                          _navigateToCategory(area);
+                                        },
+                                      ),
+                                      const SizedBox(
+                                        height: 10,
+                                      )
+                                    ],
+                                  );
+                                }).toList(),
+                              ],
+                            ),
+                          ),
+                        ),
+                ]
+              ]));
+        });
   }
 }

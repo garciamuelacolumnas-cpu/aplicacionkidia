@@ -225,5 +225,8 @@
 
   "area_completed_title": "Area completed!",
   "area_completed_message": "You've finished all activities in this area!\nWe're so proud of you",
-  "back_to_home_button": "Back to home"
+  "back_to_home_button": "Back to home",
+
+  "sin_conexion": "Offline mode",
+  "modelo_qwen": "Model: Qwen-Lite (1v1)"
 }

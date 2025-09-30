@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:kidia/src/core/services/connectivity_service.dart';
 import 'package:kidia/src/features/communication/data/repositories/supabase_communication_progress_repository.dart';
 import 'package:kidia/src/features/communication/domain/repositories/communication_progress_repository.dart';
 import 'package:kidia/src/features/comprehension/data/repositories/supabase_user_progress_repository.dart';
@@ -20,8 +21,9 @@ import 'src/features/auth/presentation/providers/auth_provider.dart';
 final sl = GetIt.instance;
 
 Future<void> init() async {
-  // Supabase Client
+  // Services
   final supabaseClient = Supabase.instance.client;
+  sl.registerLazySingleton<ConnectivityService>(() => ConnectivityService());
 
   // Data Sources
   sl.registerLazySingleton<AuthRemoteDataSource>(

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:kidia/src/core/services/connectivity_service.dart';
 import 'package:kidia/src/core/themes/app_theme.dart';
 import 'package:kidia/src/evidence/evidence.dart';
 import 'package:kidia/src/features/auth/presentation/pages/login_page.dart';
@@ -16,8 +17,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<AuthProvider>(
-      create: (_) => di.sl<AuthProvider>(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AuthProvider>(
+          create: (_) => di.sl<AuthProvider>(),
+        ),
+        Provider<ConnectivityService>(
+          create: (_) => di.sl<ConnectivityService>(),
+          dispose: (_, svc) => svc.dispose(),
+        ),
+      ],
       child: MaterialApp(
           title: 'KID-IA',
           localizationsDelegates: context.localizationDelegates,

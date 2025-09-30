@@ -1,0 +1,452 @@
+[
+  {
+    "prompt": "Your friend takes your toy without asking, what do you say?",
+    "options": [
+      "No! That's mine!",
+      "Can I have it back when you're done?",
+      "Let's trade for your cool truck!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You drop your ice cream, how do you respond?",
+    "options": [
+      "I hate everything!",
+      "The floor wanted a taste too!",
+      "Oh no! Can I get another one?"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "Someone greets you on the street, what do you reply?",
+    "options": [
+      "Hello! How are you?",
+      "Go away!",
+      "Greetings earthling!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Your little sibling wants your cookie, what do you say?",
+    "options": [
+      "Never!",
+      "Want to split it in half?",
+      "Only if you do a silly dance!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You need to ask permission to go to the bathroom, how?",
+    "options": [
+      "May I please go to the bathroom?",
+      "I'm going, don't care!",
+      "Emergency potty dance in progress!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "A classmate is crying, what could you say?",
+    "options": [
+      "Stop being a baby!",
+      "Did you see a ghost? Boo!",
+      "Are you okay? Do you need help?"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You accidentally bump into someone, what should you say?",
+    "options": [
+      "Watch where you're going!",
+      "Who put that wall there?",
+      "I'm sorry! I didn't mean to."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "Someone gives you a gift, how do you respond?",
+    "options": [
+      "I already have this.",
+      "Thank you so much! I love it.",
+      "Is there money inside?"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You don't understand the homework, how do you ask for help?",
+    "options": [
+      "This is stupid!",
+      "Can you please explain this again?",
+      "My brain just exploded!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You want to join a game, what do you say?",
+    "options": [
+      "Let me play or I'll tell!",
+      "I'm the king of this game!",
+      "Can I play too?"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "Your teacher asks about your weekend, how do you answer?",
+    "options": [
+      "None of your business!",
+      "I fought a dragon and won!",
+      "It was good, thank you! We went to the park."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You're offered food you don't like, what do you say?",
+    "options": [
+      "No thank you, but I appreciate it!",
+      "Ew, that's disgusting!",
+      "Is this alien food?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You need to interrupt a conversation, how do you do it politely?",
+    "options": [
+      "Excuse me, may I say something?",
+      "Shut up, I need to talk!",
+      "Emergency! Cats are taking over!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Someone compliments your drawing, how do you respond?",
+    "options": [
+      "Obviously, I'm the best.",
+      "Thank you! I worked hard on it.",
+      "A monkey could do better!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You disagree with a friend's idea, how do you say it nicely?",
+    "options": [
+      "That's the dumbest thing ever!",
+      "I see it differently, what if we...?",
+      "My goldfish has better ideas!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You're feeling sick at school, how do you tell the teacher?",
+    "options": [
+      "I'm outta here!",
+      "My stomach is doing the cha-cha!",
+      "I don't feel well, may I go to the nurse?"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "Someone is using something you need, how do you ask for it?",
+    "options": [
+      "Give it to me now!",
+      "I'll trade you for my invisible hat!",
+      "When you're done, may I use it please?"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You receive help from an adult, what do you say?",
+    "options": [
+      "About time!",
+      "Are you a superhero in disguise?",
+      "Thank you for your help!"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You need more time to finish something, how do you ask?",
+    "options": [
+      "I quit!",
+      "Could I have a few more minutes, please?",
+      "My brain is buffering..."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "A friend is leaving, what's a nice thing to say?",
+    "options": [
+      "Finally!",
+      "It was fun! See you soon!",
+      "Don't let the zombies bite you!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You broke something by accident, how do you admit it?",
+    "options": [
+      "It wasn't me!",
+      "I'm sorry, it was an accident. I'll help fix it.",
+      "The ghost did it!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "Someone asks to borrow your pencil, what do you say?",
+    "options": [
+      "Sure, here you go!",
+      "No way, get your own!",
+      "Only if you give me your shoe as collateral!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You see someone sitting alone at lunch, what could you say?",
+    "options": [
+      "Hi! Would you like to sit with us?",
+      "Loser!",
+      "Are you a secret agent?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Your parent asks you to clean your room, how do you respond?",
+    "options": [
+      "Okay, I'll start right away.",
+      "Make me!",
+      "I think my toys are having a party!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You win a game, what's a kind thing to say to the other player?",
+    "options": [
+      "I'm way better than you!",
+      "Victory dance time!",
+      "Good game! Want to play again?"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You lose a game, how do you react politely?",
+    "options": [
+      "This game is stupid!",
+      "I let you win... maybe.",
+      "Congratulations! That was fun."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "A stranger offers you candy, what do you say?",
+    "options": [
+      "Yes, give me all of it!",
+      "Is it magic candy?",
+      "No thank you, I don't take candy from strangers."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You're late to class, how do you explain?",
+    "options": [
+      "Who cares?",
+      "I was abducted by aliens!",
+      "I'm sorry I'm late, it won't happen again."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You need to sneeze during a conversation, what do you do?",
+    "options": [
+      "Sneeze on them!",
+      "Excuse me! *sneeze*",
+      "Incoming sneeze missile!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "Someone trips near you, how do you react?",
+    "options": [
+      "Haha, clumsy!",
+      "Are you okay? Let me help you up.",
+      "Did the floor hug you?"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "Your food is too hot, how do you ask for help?",
+    "options": [
+      "Could you help me blow on it, please?",
+      "This is lava!",
+      "I need a firefighter!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You hear a baby crying on the bus, what could you say?",
+    "options": [
+      "Maybe the baby needs a toy? Here's one.",
+      "Make it stop!",
+      "Future opera singer detected!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "A friend forgets your birthday, how do you mention it?",
+    "options": [
+      "Hey, it was my birthday yesterday!",
+      "You're the worst friend ever!",
+      "Guess what day aliens forgot?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You receive too much change at the store, what do you say?",
+    "options": [
+      "Excuse me, you gave me extra change.",
+      "Score! Free money!",
+      "Is this a secret treasure hunt?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Someone is making loud noises while you study, how do you ask them to stop?",
+    "options": [
+      "Shut up, idiot!",
+      "Is there a dinosaur in here?",
+      "Could you please lower your voice? I'm studying."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You find a lost wallet, what do you do?",
+    "options": [
+      "Take the money!",
+      "Time to play detective!",
+      "I'll give it to a teacher or security guard."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "A friend shares a secret with you, how do you respond?",
+    "options": [
+      "I'm telling everyone!",
+      "Is it about ninjas?",
+      "Thanks for trusting me. I won't share it."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You need to correct a teacher's mistake, how do you say it?",
+    "options": [
+      "You're wrong!",
+      "Did a ghost write the board?",
+      "Excuse me, I think there might be a mistake..."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "Someone calls you the wrong name, how do you correct them?",
+    "options": [
+      "Are you dumb?",
+      "Actually, my name is [correct name].",
+      "I changed my name to 'Superstar' today!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You see someone being bullied, what could you say?",
+    "options": [
+      "Not my problem!",
+      "Stop that! How would you feel if it were you?",
+      "Bullies are scarier than zombies!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "A friend is wearing a new outfit, what's a nice comment?",
+    "options": [
+      "Looks weird.",
+      "I like your outfit! It suits you.",
+      "Is that made of unicorn hair?"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You're asked to speak in front of the class, how do you start?",
+    "options": [
+      "Hello everyone, today I'll talk about...",
+      "This is boring...",
+      "Once upon a time in a galaxy far away..."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Your food tastes strange, how do you tell an adult?",
+    "options": [
+      "Excuse me, I think this might be spoiled.",
+      "This is poison!",
+      "Did a wizard cook this?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You need to leave a party early, how do you say goodbye?",
+    "options": [
+      "Thank you for inviting me! I have to go now.",
+      "This party sucks!",
+      "Must... escape... the fun!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Someone tells a joke you don't understand, how do you react?",
+    "options": [
+      "I don't get it, but I'm glad you're having fun!",
+      "That's not funny!",
+      "Is this joke in alien language?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "You're in a library and someone is being loud, what do you say?",
+    "options": [
+      "Could you please lower your voice? This is a library.",
+      "Shut your mouth!",
+      "Are you practicing for a yelling contest?"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "A friend is scared of the dark, how do you comfort them?",
+    "options": [
+      "Don't be a baby!",
+      "It's okay. Want to hold my hand?",
+      "The dark is where cookies hide!"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "prompt": "You forget your lunch money, how do you ask for help?",
+    "options": [
+      "Could I borrow money for lunch? I'll pay you back.",
+      "I'm starving, fix this!",
+      "My money ran away with a squirrel!"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "prompt": "Someone helps you pick up spilled items, what do you say?",
+    "options": [
+      "About time!",
+      "Are you a cleanup superhero?",
+      "Thank you so much for helping!"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "prompt": "You're not ready to answer a question in class, what do you say?",
+    "options": [
+      "I don't know, leave me alone!",
+      "Could I have a moment to think, please?",
+      "My brain is on vacation!"
+    ],
+    "answerIndex": 1
+  }
+]

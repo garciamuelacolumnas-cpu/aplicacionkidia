@@ -225,5 +225,8 @@
 
   "area_completed_title": "영역 완료!",
   "area_completed_message": "이 영역의 모든 활동을 완료하셨습니다!\n정말 자랑스럽습니다",
-  "back_to_home_button": "홈으로 돌아가기"
+  "back_to_home_button": "홈으로 돌아가기",
+  
+  "sin_conexion": "오프라인 모드",
+  "modelo_qwen": "모델: Qwen-Lite (1v1)"
 }
