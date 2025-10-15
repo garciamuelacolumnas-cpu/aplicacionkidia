@@ -129,66 +129,133 @@ class _SettingsPageState extends State<SettingsPage> {
             secondary: const Icon(Icons.volume_up),
           ),
           const Divider(),
-          ListTile(
-            title: Text('sound_success'.tr()),
-            subtitle: Text(_options[_successSound]),
-            leading: const Icon(Icons.emoji_events, color: Colors.green),
-            trailing: DropdownButton<int>(
-              value: _successSound,
-              items: List.generate(
-                _options.length,
-                (i) => DropdownMenuItem(
-                  value: i,
-                  child: Text(_options[i]),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.emoji_events, color: Colors.green),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'sound_success'.tr(),
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              onChanged: _soundEnabled
-                  ? (v) {
-                      if (v != null) _setSuccess(v);
-                    }
-                  : null,
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: DropdownButton<int>(
+                    isExpanded: true,
+                    value: _successSound,
+                    items: List.generate(
+                      _options.length,
+                      (i) => DropdownMenuItem(
+                        value: i,
+                        child: Text(_options[i]),
+                      ),
+                    ),
+                    onChanged: _soundEnabled
+                        ? (v) {
+                            if (v != null) _setSuccess(v);
+                          }
+                        : null,
+                  ),
+                ),
+              ],
             ),
           ),
           const Divider(),
-          ListTile(
-            title: Text('sound_final'.tr()),
-            subtitle: Text(_options[_finalSound]),
-            leading: const Icon(Icons.emoji_events, color: Colors.amber),
-            trailing: DropdownButton<int>(
-              value: _finalSound,
-              items: List.generate(
-                _options.length,
-                (i) => DropdownMenuItem(
-                  value: i,
-                  child: Text(_options[i]),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.emoji_events, color: Colors.amber),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'sound_final'.tr(),
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              onChanged: _soundEnabled
-                  ? (v) {
-                      if (v != null) _setFinal(v);
-                    }
-                  : null,
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: DropdownButton<int>(
+                    isExpanded: true,
+                    value: _finalSound,
+                    items: List.generate(
+                      _options.length,
+                      (i) => DropdownMenuItem(
+                        value: i,
+                        child: Text(_options[i]),
+                      ),
+                    ),
+                    onChanged: _soundEnabled
+                        ? (v) {
+                            if (v != null) _setFinal(v);
+                          }
+                        : null,
+                  ),
+                ),
+              ],
             ),
           ),
           const Divider(),
-          ListTile(
-            title: Text('sound_trace'.tr()),
-            subtitle: Text(_options[_tracePencil]),
-            leading: const Icon(Icons.create, color: Colors.blue),
-            trailing: DropdownButton<int>(
-              value: _tracePencil,
-              items: List.generate(
-                _options.length,
-                (i) => DropdownMenuItem(
-                  value: i,
-                  child: Text(_options[i]),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.create, color: Colors.blue),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'sound_trace'.tr(),
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        softWrap: false,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              onChanged: _soundEnabled
-                  ? (v) {
-                      if (v != null) _setPencil(v);
-                    }
-                  : null,
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: DropdownButton<int>(
+                    isExpanded: true,
+                    value: _tracePencil,
+                    items: List.generate(
+                      _options.length,
+                      (i) => DropdownMenuItem(
+                        value: i,
+                        child: Text(_options[i]),
+                      ),
+                    ),
+                    onChanged: _soundEnabled
+                        ? (v) {
+                            if (v != null) _setPencil(v);
+                          }
+                        : null,
+                  ),
+                ),
+              ],
             ),
           ),
           const Divider(),

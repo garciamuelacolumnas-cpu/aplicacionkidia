@@ -8,6 +8,8 @@ import 'package:kidia/src/features/auth/presentation/pages/register_page.dart';
 import 'package:kidia/src/features/auth/presentation/providers/auth_provider.dart';
 import 'package:kidia/src/features/educational/presentation/pages/educational_page.dart';
 import 'package:kidia/src/features/home/presentation/pages/home_page.dart';
+import 'package:kidia/src/features/home/presentation/pages/settings_page.dart';
+import 'package:kidia/src/prizes.dart';
 import '../injection_container.dart' as di;
 import 'package:kidia/src/splash_screen.dart';
 import 'package:provider/provider.dart';
@@ -34,7 +36,7 @@ class MyApp extends StatelessWidget {
           locale: context.locale,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
-          home: const SplashScreen()),
+          home: const PricingPaywallPage()),
     );
   }
 }

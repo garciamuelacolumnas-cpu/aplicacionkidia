@@ -40,6 +40,8 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>io.supabase.kidia</string>
+		<string>https</string>
+		<string>http</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

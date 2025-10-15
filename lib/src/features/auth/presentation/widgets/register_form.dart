@@ -107,7 +107,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
   void _openTermsUrl() async {
     final Uri url =
-        Uri.parse('https://elcalvin14.github.io/politics.kidia.github.io/');
+        Uri.parse('https://kidia.app/politicas/');
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }
@@ -115,7 +115,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
   void _openConditionUrl() async {
     final Uri url =
-        Uri.parse('https://elcalvin14.github.io/politics.kidia.github.io/');
+        Uri.parse('https://kidia.app/politicas/');
     if (!await launchUrl(url)) {
       throw Exception('Could not launch $url');
     }

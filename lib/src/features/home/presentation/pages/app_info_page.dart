@@ -8,7 +8,7 @@ class AppInfoPage extends StatelessWidget {
 
   Future<void> _launchTermsUrl() async {
     final Uri url = Uri.parse(
-        'https://elcalvin14.github.io/politics.kidia.github.io/'); // <-- tu link aquí
+        'https://kidia.app/politicas/'); // <-- tu link aquí
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
       throw Exception('No se pudo abrir $url');
     }
@@ -77,6 +77,8 @@ class AppInfoPage extends StatelessWidget {
                 _buildInfoCard("version".tr(), "2.0.0"),
                 _buildInfoCard("min_sdk".tr(), "Android 21 / iOS 10"),
                 _buildInfoCard("last_update".tr(), "may_2025".tr()),
+                _buildInfoCard(
+                    "developer_email".tr(), "garciamuela2016@gmail.com"),
                 const SizedBox(height: 32),
                 // Datos del Desarrollador
                 _buildSectionTitle("developer_data".tr()),

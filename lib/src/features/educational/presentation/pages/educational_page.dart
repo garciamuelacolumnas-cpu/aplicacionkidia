@@ -23,6 +23,8 @@ class EducationalPage extends StatefulWidget {
   State<EducationalPage> createState() => _EducationalPageState();
 }
 
+final GlobalKey paintKey = GlobalKey();
+
 class _EducationalPageState extends State<EducationalPage>
     with SingleTickerProviderStateMixin {
   final PageController _pageController = PageController();
@@ -295,6 +297,29 @@ class _EducationalPageState extends State<EducationalPage>
               borderRadius: BorderRadius.circular(20),
             ),
             child: GestureDetector(
+              key: paintKey,
+              behavior: HitTestBehavior.opaque,
+              onVerticalDragDown: (_) {},
+              onVerticalDragStart: (_) async {
+                if (_soundEnabled) {
+                  await _tracePlayer.play(
+                    AssetSource(_traceSounds[_traceChoice]),
+                  );
+                }
+              },
+              onVerticalDragUpdate: (details) {
+                final box = paintKey.currentContext!.findRenderObject() as RenderBox;
+                final local = box.globalToLocal(details.globalPosition);
+                setState(() {
+                  points.add(local);
+                });
+              },
+              onVerticalDragEnd: (_) async {
+                if (_soundEnabled) {
+                  await _tracePlayer.stop();
+                }
+                points.add(Offset.zero);
+              },
               onPanStart: (_) async {
                 if (_soundEnabled) {
                   await _tracePlayer.play(

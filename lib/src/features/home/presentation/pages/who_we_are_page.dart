@@ -10,6 +10,12 @@ class WhoWeArePage extends StatefulWidget {
 }
 
 class _WhoWeArePageState extends State<WhoWeArePage> {
+  final _Profile _director = const _Profile(
+    name: 'Guillermo García Muela',
+    role: 'Director General',
+    photo: 'assets/images/integrants/garciamuela.jpeg',
+    bio: 'garciamuela2016@gmail.com',
+  );
   final List<_Profile> _team = [
     _Profile(
       name: 'Víctor Eduardo Acosta Villalón',
@@ -23,13 +29,7 @@ class _WhoWeArePageState extends State<WhoWeArePage> {
       photo: 'assets/images/integrants/tsu_luis_jeronimo.jpg',
       bio: 'ai_developer'.tr(),
     ),
-    _Profile(
-      name: 'Rubén Alexander Rodríguez Muñoz',
-      role: 'Student',
-      photo: 'assets/images/integrants/ing_ruben_alexander.jpg',
-      bio: 'software_developer'.tr(),
-    ),
-    _Profile(
+    /*_Profile(
       name: 'PhD. Diego Arturo Soto Monterrubio',
       role: 'Advisor',
       photo: 'assets/images/integrants/dr_diego_soto.jpg',
@@ -41,12 +41,7 @@ class _WhoWeArePageState extends State<WhoWeArePage> {
       photo: 'assets/images/integrants/mr_antonio_ahumada.jpg',
       bio: 'project_advisor'.tr(),
     ),
-    _Profile(
-      name: 'Mrs. Mariana Soledad Centeno Sierra',
-      role: 'Advisor',
-      photo: 'assets/images/integrants/dr_mariana_soledad.jpg',
-      bio: 'project_advisor'.tr(),
-    ),
+    */
   ];
 
   @override
@@ -81,7 +76,7 @@ class _WhoWeArePageState extends State<WhoWeArePage> {
                   Expanded(
                     flex: 2,
                     child: Container(
-                      height: 280,
+                      height: 210,
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: Palette.primaryColor,
@@ -117,8 +112,8 @@ class _WhoWeArePageState extends State<WhoWeArePage> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-
+            const SizedBox(height: 16),
+            
             // STUDENTS SECTION
             Text(
               'members'.tr(),
@@ -126,8 +121,14 @@ class _WhoWeArePageState extends State<WhoWeArePage> {
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
+
+            // NEW: Director destacado a ancho completo
+            _FeaturedDirectorCard(profile: _director),
+            const SizedBox(height: 24),
+
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -147,53 +148,157 @@ class _WhoWeArePageState extends State<WhoWeArePage> {
   }
 }
 
+class _FeaturedDirectorCard extends StatelessWidget {
+  final _Profile profile;
+  const _FeaturedDirectorCard({required this.profile});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 4)),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Stack(
+          children: [
+            // Foto a ancho completo
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Image.asset(
+                profile.photo,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+              ),
+            ),
+            // Degradado para legibilidad
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      Colors.black.withOpacity(0.55),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            // Texto
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 14,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    profile.name,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    profile.role,
+                    style: TextStyle(
+                      color: Palette.primaryColor.shade100,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
 class _ProfileCard extends StatelessWidget {
   final _Profile profile;
   const _ProfileCard({required this.profile});
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      elevation: 4,
-      shadowColor: Colors.black26,
-      child: Column(
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            child: Image.asset(
-              profile.photo,
-              height: 120,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            profile.name,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            profile.role,
-            style: TextStyle(
-              fontSize: 12,
-              color: Palette.primaryColor,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Text(
-              profile.bio,
-              style: const TextStyle(fontSize: 12),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 4)),
         ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child:
+          Stack(
+            children: [
+              AspectRatio(
+                  aspectRatio: 9 / 12,
+                  child: Image.asset(
+                    profile.photo,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                  ),
+                ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withOpacity(0.55),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 14,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      profile.name,
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 4),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(
+                        profile.bio,
+                        style: TextStyle(
+                          color: Palette.primaryColor.shade100,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            ],
+          ),
       ),
     );
   }
