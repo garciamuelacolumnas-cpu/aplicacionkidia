@@ -50,6 +50,12 @@ class _CommunicationPageState extends State<CommunicationPage> {
     _loadNewQuestion();
   }
 
+  @override
+  void dispose() {
+    _tts.stop();
+    super.dispose();
+  }
+
   void _loadNewQuestion() {
     setState(() {
       _answered = false;
